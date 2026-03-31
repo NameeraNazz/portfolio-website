@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Way.id Insurance Redesign</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0f0f1a;
+  --ink-light: #2a2a3d;
+  --ink-muted: #6b6b80;
+  --surface: #fafaf8;
+  --surface-warm: #f4f2ed;
+  --accent: #3b5bdb;
+  --accent-glow: #5a78f0;
+  --accent-soft: #e8edff;
+  --coral: #ff6b35;
+  --coral-soft: #fff4ef;
+  --gold: #f5a623;
+  --teal: #12b886;
+  --teal-soft: #e6fcf5;
+  --white: #ffffff;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--white); }
+
+/* ===== GRAIN OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 3rem);
+}
+.narrow { max-width: 780px; margin-left: auto; margin-right: auto; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #0f0f1a 0%, #1a1a3e 40%, #3b5bdb 100%);
+  color: var(--white);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,91,219,0.35) 0%, transparent 70%);
+  top: -220px;
+  right: -120px;
+  animation: float 14s ease-in-out infinite;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--coral) 0%, transparent 70%);
+  opacity: 0.1;
+  bottom: -120px;
+  left: -100px;
+  animation: float 17s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 0;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: slideUp 0.8s var(--ease-out) 0.3s forwards;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(255,255,255,0.4);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-out) 0.5s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-glow);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: rgba(255,255,255,0.6);
+  max-width: 600px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-out) 0.7s forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== META BAR ===== */
+.meta-bar {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 4rem;
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-out) 0.9s forwards;
+}
+.meta-item label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.meta-item span {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===== IMPACT STRIP ===== */
+.impact-strip {
+  background: var(--accent);
+  color: var(--white);
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.impact-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 25%,
+    rgba(255,255,255,0.05) 25%,
+    rgba(255,255,255,0.05) 25.1%
+  );
+}
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.impact-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.impact-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+.impact-desc {
+  font-size: 0.82rem;
+  opacity: 0.75;
+  max-width: 220px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ===== SECTIONS ===== */
+section { padding: clamp(4rem, 8vw, 7rem) 0; }
+section.alt { background: var(--surface-warm); }
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-tag::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background: var(--accent);
+  display: block;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+p { margin-bottom: 1.2rem; color: var(--ink-light); font-size: 1.05rem; }
+p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
+
+/* ===== CONTEXT BANNER ===== */
+.context-banner {
+  background: var(--ink);
+  color: var(--white);
+  padding: 3.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.context-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59,91,219,0.08));
+}
+.context-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.context-inner h3 { color: var(--white); margin-bottom: 0.8rem; }
+.context-inner p { color: rgba(255,255,255,0.6); margin-bottom: 0; }
+.context-stat {
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+}
+.context-stat .big {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent-glow);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.context-stat span:last-child {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ===== CHALLENGE CARDS ===== */
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.challenge-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.challenge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+.challenge-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.challenge-card:nth-child(1)::before { background: var(--coral); }
+.challenge-card:nth-child(2)::before { background: var(--gold); }
+.challenge-card:nth-child(3)::before { background: var(--accent); }
+.challenge-card:nth-child(4)::before { background: var(--teal); }
+
+.challenge-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+.challenge-card:nth-child(1) .challenge-icon { background: var(--coral-soft); }
+.challenge-card:nth-child(2) .challenge-icon { background: #fef9e7; }
+.challenge-card:nth-child(3) .challenge-icon { background: var(--accent-soft); }
+.challenge-card:nth-child(4) .challenge-icon { background: var(--teal-soft); }
+
+.challenge-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+}
+.challenge-card p {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* ===== PROCESS TIMELINE ===== */
+.process-timeline {
+  margin-top: 3rem;
+  position: relative;
+}
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--teal), var(--coral));
+}
+.timeline-phase {
+  padding-left: 60px;
+  padding-bottom: 3.5rem;
+  position: relative;
+}
+.timeline-phase:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: 10px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+  z-index: 2;
+}
+.timeline-phase:nth-child(2) .timeline-dot { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+.timeline-phase:nth-child(3) .timeline-dot { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.timeline-phase:nth-child(4) .timeline-dot { background: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+
+.phase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.timeline-phase:nth-child(2) .phase-tag { color: var(--teal); }
+.timeline-phase:nth-child(3) .phase-tag { color: var(--gold); }
+.timeline-phase:nth-child(4) .phase-tag { color: var(--coral); }
+
+.timeline-phase h3 { margin-bottom: 0.75rem; }
+.timeline-phase p { margin-bottom: 1rem; }
+
+/* ===== COMPETITOR INSIGHTS ===== */
+.competitor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.competitor-insight {
+  padding: 1.2rem 1.4rem;
+  background: var(--white);
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.competitor-insight strong { color: var(--ink); }
+
+/* ===== SOLUTION GRID ===== */
+.solution-principles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.solution-principle {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.solution-principle:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.08);
+}
+.solution-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.4rem;
+}
+.solution-principle:nth-child(1) .solution-icon { background: var(--accent-soft); }
+.solution-principle:nth-child(2) .solution-icon { background: var(--coral-soft); }
+.solution-principle:nth-child(3) .solution-icon { background: var(--teal-soft); }
+.solution-principle:nth-child(4) .solution-icon { background: #fef9e7; }
+
+.solution-principle h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.solution-principle p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ===== FEATURE CARDS ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.feature-card {
+  padding: 2rem;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card:nth-child(1) { background: var(--accent); color: var(--white); }
+.feature-card:nth-child(2) { background: var(--ink); color: var(--white); }
+.feature-card:nth-child(3) { background: linear-gradient(135deg, var(--teal), #2dd4a8); color: var(--white); }
+.feature-card:nth-child(4) { background: linear-gradient(135deg, var(--coral), #ff8a6b); color: var(--white); }
+.feature-card:nth-child(5) { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: var(--white); }
+.feature-card:nth-child(6) { background: linear-gradient(135deg, var(--gold), #ffc658); color: var(--ink); }
+
+.feature-emoji {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+.feature-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.feature-card p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  color: inherit;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== DECISIONS ===== */
+.decision-list { margin-top: 2rem; }
+.decision-item {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.decision-item:last-child { border-bottom: none; }
+.decision-choice {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.decision-choice em { color: var(--accent); font-style: normal; }
+.decision-reason {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ===== LEARNINGS ===== */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.learning-card {
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.learning-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+.learning-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== TOOLS ===== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0;
+  margin-top: 2rem;
+}
+.tools-row { display: contents; }
+.tools-label {
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom: 1px solid rgba(59,91,219,0.1);
+  display: flex;
+  align-items: center;
+}
+.tools-value {
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  background: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tools-row:first-child .tools-label { border-radius: 12px 0 0 0; }
+.tools-row:first-child .tools-value { border-radius: 0 12px 0 0; }
+.tools-row:last-child .tools-label { border-radius: 0 0 0 12px; border-bottom: none; }
+.tools-row:last-child .tools-value { border-radius: 0 0 12px 0; border-bottom: none; }
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--surface-warm);
+  color: var(--ink-light);
+}
+
+/* ===== FOOTER CTA ===== */
+.footer-cta {
+  background: var(--ink);
+  color: var(--white);
+  padding: 5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer-cta::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.08;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.footer-cta h2 { color: var(--white); margin-bottom: 1rem; }
+.footer-cta p { color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto 2rem; }
+.cta-btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--accent);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+  z-index: 2;
+}
+.cta-btn:hover {
+  background: var(--accent-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(59,91,219,0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .meta-bar { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .challenge-grid, .competitor-grid { grid-template-columns: 1fr; }
+  .solution-principles { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid, .learning-grid { grid-template-columns: 1fr; }
+  .decision-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .context-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .tools-label { border-radius: 12px 12px 0 0 !important; }
+  .tools-value { border-radius: 0 0 12px 12px !important; margin-bottom: 0.75rem; }
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.back-btn:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+  transform: translateY(-1px);
+}
+.back-btn svg { flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<a href="Main .html" class="back-btn">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  All Work
+</a>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-tag">UX Case Study</div>
+    <h1>Simplifying Insurance<br>for the <em>Digital Age</em></h1>
+    <p class="hero-subtitle">
+      How I redesigned Way.id — a Prudential &times; PFI Mega Life joint venture — into a modern, trust-driven insurance platform that transformed leads into conversions across Indonesia.
+    </p>
+    <div class="meta-bar">
+      <div class="meta-item">
+        <label>Role</label>
+        <span>Senior Designer</span>
+      </div>
+      <div class="meta-item">
+        <label>Responsibility</label>
+        <span>End-to-End UX & UI</span>
+      </div>
+      <div class="meta-item">
+        <label>Team</label>
+        <span>Solo Designer</span>
+      </div>
+      <div class="meta-item">
+        <label>Timeline</label>
+        <span>4 Months</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== IMPACT STRIP ===== -->
+<div class="impact-strip">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="reveal">
+        <div class="impact-num" data-target="40" data-suffix="%">0%</div>
+        <div class="impact-label">More Leads Generated</div>
+        <div class="impact-desc">Improved trust signals and simplified flows drove higher conversions</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="impact-num" data-target="60" data-suffix="%">0%</div>
+        <div class="impact-label">Faster Task Completion</div>
+        <div class="impact-desc">Cleaner navigation put key actions within two clicks</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="impact-num" data-target="2" data-suffix="x">0x</div>
+        <div class="impact-label">Higher Engagement</div>
+        <div class="impact-desc">AI assistant and premium calculator drove deeper product exploration</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="impact-num" data-target="4" data-suffix=" mo">0 mo</div>
+        <div class="impact-label">Delivered In</div>
+        <div class="impact-desc">Complete redesign from research to final handoff as sole designer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AT A GLANCE ===== -->
+<section>
+  <div class="container narrow">
+    <div class="reveal">
+      <div class="section-tag">Overview</div>
+      <h2>At a Glance</h2>
+      <p class="lead">
+        Way.id is a joint venture between Prudential and PFI Mega Life Insurance, focused on transforming the insurance experience in Indonesia. Their existing app attracted traffic but struggled to convert visitors into leads — the experience felt outdated, confusing, and lacked the trust signals essential for financial products.
+      </p>
+      <p>
+        As the sole senior designer, I owned the complete redesign — from deep user research and competitive analysis through to a modern, mobile-first platform that made insurance simpler, more transparent, and genuinely engaging for Millennials and Gen Z users.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTEXT BANNER ===== -->
+<div class="context-banner">
+  <div class="container">
+    <div class="context-inner reveal">
+      <div>
+        <h3>The Market Reality</h3>
+        <p>Insurance is often viewed as complex and confusing, leaving users uncertain about policies, claims, and benefits. With Millennials and Gen Z shaping digital trends in Indonesia, there's a growing demand for fast, simple, and seamless service experiences. Despite attracting traffic, the existing Way.id app struggled with generating leads and driving conversions.</p>
+      </div>
+      <div style="display:flex; gap:1rem;">
+        <div class="context-stat">
+          <span class="big">70%</span>
+          <span>of Indonesia's population is under 40</span>
+        </div>
+        <div class="context-stat">
+          <span class="big">Low</span>
+          <span>insurance penetration despite rising digital adoption</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== THE CHALLENGE ===== -->
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Problem</div>
+      <h2>The Challenge</h2>
+      <p class="narrow" style="margin-bottom:0;">A design audit, user interviews, and stakeholder conversations revealed four core issues killing conversions:</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card reveal">
+        <div class="challenge-icon">🛡️</div>
+        <h4>No Trust Signals</h4>
+        <p>Despite Prudential's credibility as a joint venture partner, the app failed to leverage brand trust — the most critical factor in financial product adoption.</p>
+      </div>
+      <div class="challenge-card reveal reveal-delay-1">
+        <div class="challenge-icon">🎨</div>
+        <h4>Inconsistent Design</h4>
+        <p>The visual design lacked coherence and appeal, failing to encourage exploration or clicks. It felt outdated in a market dominated by modern fintech apps.</p>
+      </div>
+      <div class="challenge-card reveal reveal-delay-2">
+        <div class="challenge-icon">🧭</div>
+        <h4>Poor Navigation</h4>
+        <p>Users struggled to understand and compare insurance options. Key benefits were buried, and the information architecture made decision-making difficult.</p>
+      </div>
+      <div class="challenge-card reveal reveal-delay-3">
+        <div class="challenge-icon">🔐</div>
+        <h4>Broken Login Flow</h4>
+        <p>Returning customers hit a login prompt only when clicking "Buy Now" — a jarring interruption that caused drop-offs at the most critical conversion moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Approach</div>
+      <h2>My Process</h2>
+    </div>
+    <div class="process-timeline">
+
+      <!-- Phase 1: Research -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 1</div>
+        <h3>Research & Discovery</h3>
+        <p>I began with a deep dive into user behaviours, pain points, and expectations — conducting a design audit of the existing app, user and stakeholder interviews, and a thorough competitive analysis.</p>
+
+        <h4 style="font-size:1rem; margin:1.5rem 0 0.8rem; color:var(--ink);">Competitive Benchmarking</h4>
+        <p>Studied Lemonade, Geico, PasarPolis, Sun Life, Digit, and Allianz — both inside and outside Indonesia — to identify what leaders were doing better:</p>
+
+        <div class="competitor-grid">
+          <div class="competitor-insight">
+            <strong>AI-Powered Simplicity:</strong> Companies like Lemonade and Digit use chatbots to guide users through policy selection in a conversational, frictionless flow.
+          </div>
+          <div class="competitor-insight">
+            <strong>Interactive Tools:</strong> Sun Life provides calculators and planning tools that help users understand their needs and financial goals before purchasing.
+          </div>
+          <div class="competitor-insight">
+            <strong>Personalisation & Transparency:</strong> Clear pricing and personalised recommendations foster trust and empower users to make informed decisions.
+          </div>
+          <div class="competitor-insight">
+            <strong>Real-time Claim Tracking:</strong> Leading apps offer efficient claims with live status updates, giving users control and confidence throughout the process.
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Design Principles -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 2</div>
+        <h3>Defining the Solution</h3>
+        <p>Research-driven insights led me to establish four design principles that guided every decision:</p>
+
+        <div class="solution-principles">
+          <div class="solution-principle">
+            <div class="solution-icon">🧭</div>
+            <h4>Simplified Navigation</h4>
+            <p>Cleaner hierarchical structure — policy details, claims, and support always within two clicks.</p>
+          </div>
+          <div class="solution-principle">
+            <div class="solution-icon">📱</div>
+            <h4>Mobile-First</h4>
+            <p>Responsive, mobile-friendly experience recognising Indonesia's mobile-dominant user base.</p>
+          </div>
+          <div class="solution-principle">
+            <div class="solution-icon">👁️</div>
+            <h4>Clear Visual Hierarchy</h4>
+            <p>Structured layout and thoughtful colour scheme to improve readability and decision-making.</p>
+          </div>
+          <div class="solution-principle">
+            <div class="solution-icon">🛡️</div>
+            <h4>Brand-Driven Trust</h4>
+            <p>Strategic integration of Prudential's brand elements to reinforce reliability and familiarity.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Key Features -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 3</div>
+        <h3>Designing Key Features</h3>
+        <p>I designed six high-impact features that directly addressed user pain points and business goals:</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-emoji">🧮</span>
+            <h4>Premium Calculator</h4>
+            <p>Helps users understand their premium and coverage options before scheduling a call with an agent — building confidence pre-purchase.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-emoji">🤖</span>
+            <h4>Meli — AI Assistant</h4>
+            <p>An AI chatbot that helps users resolve queries and assists with product purchases in a conversational, guided flow.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-emoji">🃏</span>
+            <h4>Product Cards</h4>
+            <p>Redesigned cards highlighting benefits, offers, and premium amounts for easy comparison and decision-making.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-emoji">⭐</span>
+            <h4>Product USP Highlights</h4>
+            <p>Key selling points surfaced prominently on product pages to capture user attention immediately.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-emoji">📋</span>
+            <h4>Policy Dashboard</h4>
+            <p>A clear policy card system for users to track purchases, due dates, and coverage status at a glance.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-emoji">🔑</span>
+            <h4>Early Login Flow</h4>
+            <p>Moved authentication earlier in the journey, eliminating the jarring "Buy Now" interruption that killed conversions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4: Handoff -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 4</div>
+        <h3>Design Handoff & Validation</h3>
+        <p>Delivered comprehensive design specs, interactive prototypes, and component documentation. Conducted usability testing with target users to validate key flows before engineering handoff, ensuring the final product matched user expectations.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEY DECISIONS ===== -->
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Critical Thinking</div>
+      <h2>Key Decisions & Trade-offs</h2>
+    </div>
+    <div class="decision-list">
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>AI Assistant</em> over Static FAQ</div>
+        <p class="decision-reason">Insurance is complex. Instead of burying answers in a help section, I designed Meli as a conversational AI that guides users through product selection — reducing cognitive load and mimicking the trust of speaking with a human agent.</p>
+      </div>
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>Brand-Forward Trust</em> over Trendy Minimalism</div>
+        <p class="decision-reason">While competitors leaned into startup aesthetics, I strategically integrated Prudential's brand equity throughout the experience. In insurance, institutional trust outweighs visual novelty — especially for first-time digital buyers.</p>
+      </div>
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>Calculator-First</em> over Agent-First</div>
+        <p class="decision-reason">Users wanted to understand costs before talking to anyone. The premium calculator let them explore options independently, building confidence that made them more likely to schedule a call — improving both lead quality and conversion rates.</p>
+      </div>
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>Early Authentication</em> over Late Login</div>
+        <p class="decision-reason">Moving login earlier in the flow was counterintuitive — but testing showed that users who authenticated early had significantly higher completion rates than those interrupted at checkout. Context matters more than convention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEARNINGS ===== -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Reflection</div>
+      <h2>What I Learned</h2>
+    </div>
+    <div class="learning-grid">
+      <div class="learning-card reveal">
+        <h4>Trust is the product</h4>
+        <p>In insurance, design isn't just about usability — it's about convincing people to part with money for something intangible. Every pixel must earn trust.</p>
+      </div>
+      <div class="learning-card reveal reveal-delay-1">
+        <h4>Solo ownership demands ruthless prioritisation</h4>
+        <p>As the only designer on a 4-month timeline, I learned to focus on the highest-impact flows first and resist the temptation to perfect every screen equally.</p>
+      </div>
+      <div class="learning-card reveal reveal-delay-2">
+        <h4>Test assumptions early</h4>
+        <p>The early login decision contradicted UX best practices — but user testing proved it right for this context. Data beats dogma, every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLS ===== -->
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Toolkit</div>
+      <h2>Tools & Skills</h2>
+    </div>
+    <div class="tools-grid reveal">
+      <div class="tools-row">
+        <div class="tools-label">Design Tools</div>
+        <div class="tools-value">
+          <span class="tag">Figma</span><span class="tag">Adobe Creative Suite</span><span class="tag">Protopie</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Methods</div>
+        <div class="tools-value">
+          <span class="tag">Design Audit</span><span class="tag">User Interviews</span><span class="tag">Stakeholder Interviews</span><span class="tag">Competitive Analysis</span><span class="tag">Usability Testing</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Deliverables</div>
+        <div class="tools-value">
+          <span class="tag">Full App Redesign</span><span class="tag">Interactive Prototypes</span><span class="tag">Design Specs</span><span class="tag">Component Library</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Collaboration</div>
+        <div class="tools-value">
+          <span class="tag">Cross-functional Communication</span><span class="tag">Stakeholder Presentations</span><span class="tag">Dev Handoff</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Domain</div>
+        <div class="tools-value">
+          <span class="tag">InsurTech</span><span class="tag">Digital Insurance</span><span class="tag">Mobile-First</span><span class="tag">AI Chatbot Design</span><span class="tag">Indonesian Market</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER CTA ===== -->
+<footer class="footer-cta">
+  <div class="container">
+    <div class="reveal">
+      <h2>Let's Talk</h2>
+      <p>I'd love to walk you through this project and discuss how I can bring the same impact to your team.</p>
+      <a href="mailto:your.email@example.com" class="cta-btn">Get in Touch</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate impact numbers
+const animateCounter = (el, target, suffix = '') => {
+  const duration = 1800;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    const current = Math.round(eased * target);
+    el.textContent = current + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const impactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.querySelectorAll('.impact-num').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        animateCounter(el, target, suffix);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+const impactGrid = document.querySelector('.impact-grid');
+if (impactGrid) impactObserver.observe(impactGrid);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Ring Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0f0f1a;
+  --ink-light: #2a2a3d;
+  --ink-muted: #6b6b80;
+  --surface: #fafaf8;
+  --surface-warm: #f4f2ed;
+  --accent: #2e5bff;
+  --accent-glow: #4d73ff;
+  --accent-soft: #e8edff;
+  --coral: #ff6b4a;
+  --coral-soft: #fff0ec;
+  --gold: #f5a623;
+  --teal: #00c9a7;
+  --white: #ffffff;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--white); }
+
+/* ===== GRAIN OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 3rem);
+}
+
+.narrow { max-width: 780px; margin-left: auto; margin-right: auto; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.12;
+  top: -200px;
+  right: -100px;
+  animation: float 12s ease-in-out infinite;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--coral) 0%, transparent 70%);
+  opacity: 0.08;
+  bottom: -100px;
+  left: -80px;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 0;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-glow);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: slideUp 0.8s var(--ease-out) 0.3s forwards;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--accent-glow);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-out) 0.5s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-glow);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: rgba(255,255,255,0.6);
+  max-width: 580px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-out) 0.7s forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== META BAR ===== */
+.meta-bar {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 4rem;
+  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  opacity: 0;
+  animation: slideUp 0.9s var(--ease-out) 0.9s forwards;
+}
+.meta-item label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.meta-item span {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===== IMPACT STRIP ===== */
+.impact-strip {
+  background: var(--accent);
+  color: var(--white);
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.impact-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 33.33%,
+    rgba(255,255,255,0.05) 33.33%,
+    rgba(255,255,255,0.05) 33.34%
+  );
+}
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.impact-num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.impact-label {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+.impact-desc {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  max-width: 240px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+section.alt { background: var(--surface-warm); }
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-tag::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background: var(--accent);
+  display: block;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+p { margin-bottom: 1.2rem; color: var(--ink-light); font-size: 1.05rem; }
+p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
+
+/* ===== CHALLENGE CARDS ===== */
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.challenge-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.challenge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+.challenge-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.challenge-card:nth-child(1)::before { background: var(--coral); }
+.challenge-card:nth-child(2)::before { background: var(--gold); }
+.challenge-card:nth-child(3)::before { background: var(--accent); }
+
+.challenge-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(0,0,0,0.05);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+.challenge-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+}
+.challenge-card p {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* ===== PROCESS TIMELINE ===== */
+.process-timeline {
+  margin-top: 3rem;
+  position: relative;
+}
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--coral));
+}
+.timeline-phase {
+  padding-left: 60px;
+  padding-bottom: 3.5rem;
+  position: relative;
+}
+.timeline-phase:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: 10px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+  z-index: 2;
+}
+.timeline-phase:nth-child(2) .timeline-dot { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); }
+.timeline-phase:nth-child(3) .timeline-dot { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.timeline-phase:nth-child(4) .timeline-dot { background: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+
+.phase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.timeline-phase:nth-child(2) .phase-tag { color: var(--teal); }
+.timeline-phase:nth-child(3) .phase-tag { color: var(--gold); }
+.timeline-phase:nth-child(4) .phase-tag { color: var(--coral); }
+
+.timeline-phase h3 { margin-bottom: 0.75rem; }
+.timeline-phase p { margin-bottom: 1rem; }
+
+/* ===== PERSONA CARDS ===== */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+.persona-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.6rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.3s var(--ease-out);
+}
+.persona-card:hover { transform: translateY(-3px); }
+
+.persona-emoji {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+.persona-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.persona-need {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ===== NEEDS LIST ===== */
+.needs-list {
+  list-style: none;
+  margin: 1.5rem 0;
+}
+.needs-list li {
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.6rem;
+  background: var(--white);
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.98rem;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+.needs-list li strong { color: var(--ink); }
+
+/* ===== PRINCIPLE CARDS ===== */
+.principle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.principle-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.principle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.08);
+}
+.principle-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-size: 1.5rem;
+}
+.principle-card:nth-child(1) .principle-icon { background: var(--accent-soft); }
+.principle-card:nth-child(2) .principle-icon { background: var(--coral-soft); }
+.principle-card:nth-child(3) .principle-icon { background: #e6fff9; }
+
+.principle-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.principle-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== BUILD STEPS ===== */
+.build-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.build-step {
+  padding: 2rem;
+  border-radius: 14px;
+  position: relative;
+}
+.build-step:nth-child(1) { background: var(--accent); color: var(--white); }
+.build-step:nth-child(2) { background: var(--ink); color: var(--white); }
+.build-step:nth-child(3) { background: linear-gradient(135deg, var(--coral), #ff8a6b); color: var(--white); }
+
+.build-step-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  opacity: 0.25;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.build-step h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.build-step p {
+  font-size: 0.92rem;
+  opacity: 0.85;
+  color: inherit;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== DECISIONS ===== */
+.decision-list {
+  margin-top: 2rem;
+}
+.decision-item {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.decision-item:last-child { border-bottom: none; }
+
+.decision-choice {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.decision-choice em {
+  color: var(--accent);
+  font-style: normal;
+}
+.decision-reason {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ===== LEARNINGS ===== */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.learning-card {
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.learning-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+.learning-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== TOOLS SECTION ===== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 0;
+  margin-top: 2rem;
+}
+.tools-row {
+  display: contents;
+}
+.tools-label {
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom: 1px solid rgba(46,91,255,0.1);
+  display: flex;
+  align-items: center;
+}
+.tools-value {
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  background: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tools-row:first-child .tools-label { border-radius: 12px 0 0 0; }
+.tools-row:first-child .tools-value { border-radius: 0 12px 0 0; }
+.tools-row:last-child .tools-label { border-radius: 0 0 0 12px; border-bottom: none; }
+.tools-row:last-child .tools-value { border-radius: 0 0 12px 0; border-bottom: none; }
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--surface-warm);
+  color: var(--ink-light);
+}
+
+/* ===== FOOTER CTA ===== */
+.footer-cta {
+  background: var(--ink);
+  color: var(--white);
+  padding: 5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer-cta::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.08;
+  bottom: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.footer-cta h2 {
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.footer-cta p {
+  color: rgba(255,255,255,0.55);
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+.cta-btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--accent);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+  z-index: 2;
+}
+.cta-btn:hover {
+  background: var(--accent-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(46,91,255,0.3);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .meta-bar { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .impact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .challenge-grid, .persona-grid, .principle-grid, .build-steps, .learning-grid {
+    grid-template-columns: 1fr;
+  }
+  .decision-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .tools-label { border-radius: 12px 12px 0 0 !important; }
+  .tools-value { border-radius: 0 0 12px 12px !important; margin-bottom: 0.75rem; }
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.back-btn:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+  transform: translateY(-1px);
+}
+.back-btn svg { flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<a href="Main .html" class="back-btn">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  All Work
+</a>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-tag">UX Case Study</div>
+    <h1>Designing a Scalable<br>Design System<br>for <em>Ring</em></h1>
+    <p class="hero-subtitle">
+      How I unified a fragmented fintech app serving 10M+ users into a cohesive, brand-forward experience — cutting design-to-dev handoff time by 3x.
+    </p>
+    <div class="meta-bar">
+      <div class="meta-item">
+        <label>Role</label>
+        <span>Lead UX/UI Designer</span>
+      </div>
+      <div class="meta-item">
+        <label>Responsibility</label>
+        <span>End-to-End UX, UI & Design System</span>
+      </div>
+      <div class="meta-item">
+        <label>Team</label>
+        <span>4 Members</span>
+      </div>
+      <div class="meta-item">
+        <label>Timeline</label>
+        <span>1 Year</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== IMPACT STRIP ===== -->
+<div class="impact-strip">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="reveal">
+        <div class="impact-num">62%</div>
+        <div class="impact-label">Faster Onboarding</div>
+        <div class="impact-desc">Streamlined flows reduced drop-off and time-to-activation</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="impact-num">70%</div>
+        <div class="impact-label">Design Time Saved</div>
+        <div class="impact-desc">Reusable components eliminated redundant work across teams</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="impact-num">3x</div>
+        <div class="impact-label">Faster Dev Handoff</div>
+        <div class="impact-desc">Documented tokens and specs in Figma + ZeroHeight</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AT A GLANCE ===== -->
+<section>
+  <div class="container narrow">
+    <div class="reveal">
+      <div class="section-tag">Overview</div>
+      <h2>At a Glance</h2>
+      <p class="lead">
+        Pay with Ring is a digital lending platform with 10M+ downloads, aiming to become India's next super-app for credit and payments. When I joined, the app felt like multiple products stitched together — inconsistent UI, no shared components, and slow delivery cycles.
+      </p>
+      <p>
+        I led the creation of a comprehensive design system from the ground up that unified the brand, accelerated product delivery, and measurably improved the user experience.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE CHALLENGE ===== -->
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Problem</div>
+      <h2>The Challenge</h2>
+      <p class="narrow" style="margin-bottom: 0;">Ring's rapid growth created three critical design problems that were directly impacting business metrics:</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card reveal">
+        <div class="challenge-num">01</div>
+        <h4>Fragmented Visual Identity</h4>
+        <p>Multiple designers contributed across verticals without a shared language. The app felt disjointed, eroding user trust in a financial product.</p>
+      </div>
+      <div class="challenge-card reveal reveal-delay-1">
+        <div class="challenge-num">02</div>
+        <h4>No Standardised Components</h4>
+        <p>Every feature was designed from scratch, causing slow delivery, visual drift, and mounting design debt.</p>
+      </div>
+      <div class="challenge-card reveal reveal-delay-2">
+        <div class="challenge-num">03</div>
+        <h4>Weak Brand Consistency</h4>
+        <p>Inconsistent patterns reduced recognition and user confidence — in a space where trust is everything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Approach</div>
+      <h2>My Process</h2>
+    </div>
+    <div class="process-timeline">
+
+      <!-- Phase 1 -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 1</div>
+        <h3>Research & Discovery</h3>
+        <p>I led a comprehensive immersion phase before touching any components — user interviews, stakeholder alignment, a full UI audit, and competitive benchmarking.</p>
+
+        <h4 style="font-size: 1rem; margin: 1.5rem 0 0.8rem; color: var(--ink);">Key Personas</h4>
+        <div class="persona-grid">
+          <div class="persona-card">
+            <span class="persona-emoji">🎓</span>
+            <div class="persona-title">21-yr-old Student, Bangalore</div>
+            <p class="persona-need">Small loans for month-end cash crunch, courses, and unplanned expenses.</p>
+          </div>
+          <div class="persona-card">
+            <span class="persona-emoji">👷</span>
+            <div class="persona-title">28-yr-old Daily-wage Worker, Mumbai</div>
+            <p class="persona-need">Quick loans for medical bills, school fees, and irregular pay gaps.</p>
+          </div>
+          <div class="persona-card">
+            <span class="persona-emoji">🏪</span>
+            <div class="persona-title">39-yr-old Kirana Owner, Alwar</div>
+            <p class="persona-need">Working capital for inventory, supplier dues, and festival demand surges.</p>
+          </div>
+        </div>
+
+        <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Core User Needs</h4>
+        <ul class="needs-list">
+          <li><strong>Transparency & Trust:</strong> Clear loan terms, visible rates, no hidden charges, fair late fees, and timely reminders.</li>
+          <li><strong>Seamless Experience:</strong> Simple, mobile-first design with easy onboarding, local language support, and responsive service.</li>
+          <li><strong>Minimal Documentation:</strong> Quick disbursal with basic KYC (Aadhaar, PAN) — no heavy paperwork or credit history needed.</li>
+        </ul>
+
+        <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Stakeholder Vision</h4>
+        <p>Interviews with the CTO, CEO, Head of Marketing, and Product Manager revealed a shared ambition: build a super-app for UPI, loans, and bill payments that competes with Paytm and Google Pay — with fast design-to-development cycles and long-term brand stickiness.</p>
+
+        <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Competitive Benchmarking</h4>
+        <p>Studied OneCard, Google Pay, Paytm, PhonePe, and Simple. Key patterns: minimalist aesthetics build trust, transparent UX strengthens confidence, expense tracking gives control, and consistent brand elements boost recall.</p>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 2</div>
+        <h3>Defining Design Principles</h3>
+        <p>From empathy mapping and research synthesis, I established three core principles that guided every decision:</p>
+        <div class="principle-grid">
+          <div class="principle-card">
+            <div class="principle-icon">⚡</div>
+            <h4>Seamlessly Scalable</h4>
+            <p>Atomic design system, responsive adaptive components, and a comprehensive guide for every team.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon">🎨</div>
+            <h4>Distinct</h4>
+            <p>Vibrant palette, custom icons and illustrations inspired by local contexts, consistent visual language.</p>
+          </div>
+          <div class="principle-card">
+            <div class="principle-icon">✨</div>
+            <h4>Hassle-Free</h4>
+            <p>Progressive disclosure, clear tooltips and states, modular components for predictable behaviours.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 3</div>
+        <h3>Visual Design Direction</h3>
+        <p>Explored multiple moodboards with the team. <strong>Bold & Vibrant</strong> won because it builds energy and trust reflecting financial empowerment, uses Ring's brand elements in transitions and micro-interactions, and features an illustration style designed for adaptability across all touchpoints.</p>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 4</div>
+        <h3>Building the Design System</h3>
+        <p>With stakeholder buy-in, I led a structured three-stage build:</p>
+        <div class="build-steps">
+          <div class="build-step">
+            <div class="build-step-num">01</div>
+            <h4>Audit</h4>
+            <p>Mapped all existing components, identified reusable elements, and documented redundancy and gaps across user flows.</p>
+          </div>
+          <div class="build-step">
+            <div class="build-step-num">02</div>
+            <h4>Atomic Design</h4>
+            <p>Atoms → Molecules → Organisms → Templates. Colours, icons, typography up to full onboarding and repayment templates.</p>
+          </div>
+          <div class="build-step">
+            <div class="build-step-num">03</div>
+            <h4>Design + Dev Sync</h4>
+            <p>Weekly Figma walkthroughs with engineering. All components documented in Figma and ZeroHeight.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEY DECISIONS ===== -->
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Critical Thinking</div>
+      <h2>Key Decisions & Trade-offs</h2>
+    </div>
+    <div class="decision-list">
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>Bold & Vibrant</em> over Safe & Minimal</div>
+        <p class="decision-reason">For fintech, minimalism is the safe choice. But Ring's young, underserved audience needed energy and approachability. The bold direction tested better in user validation and differentiated Ring from competitors.</p>
+      </div>
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>Atomic Design</em> over Quick Patches</div>
+        <p class="decision-reason">Building atoms-first was slower upfront but paid off exponentially. Within months, new features that previously took weeks were shipping in days.</p>
+      </div>
+      <div class="decision-item reveal">
+        <div class="decision-choice"><em>Weekly Dev Syncs</em> over Handoff Documents</div>
+        <p class="decision-reason">Instead of throwing specs over the wall, I established weekly Figma walkthroughs with engineers. This eliminated 90% of back-and-forth and built genuine cross-functional trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEARNINGS ===== -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Reflection</div>
+      <h2>What I Learned</h2>
+    </div>
+    <div class="learning-grid">
+      <div class="learning-card reveal">
+        <h4>Research before pixels</h4>
+        <p>The immersion phase felt slow, but it gave us conviction that saved months of iteration later.</p>
+      </div>
+      <div class="learning-card reveal reveal-delay-1">
+        <h4>Design systems are team products</h4>
+        <p>The system only succeeded because I brought engineering along from day one — not after the fact.</p>
+      </div>
+      <div class="learning-card reveal reveal-delay-2">
+        <h4>Context beats convention</h4>
+        <p>Fintech defaults to cold and minimal. Understanding our specific users gave us permission to be bold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLS ===== -->
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Toolkit</div>
+      <h2>Tools & Skills</h2>
+    </div>
+    <div class="tools-grid reveal">
+      <div class="tools-row">
+        <div class="tools-label">Design Tools</div>
+        <div class="tools-value">
+          <span class="tag">Figma</span><span class="tag">ZeroHeight</span><span class="tag">Adobe Creative Suite</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Methods</div>
+        <div class="tools-value">
+          <span class="tag">User Interviews</span><span class="tag">Stakeholder Interviews</span><span class="tag">Competitive Benchmarking</span><span class="tag">Empathy Mapping</span><span class="tag">Atomic Design</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Deliverables</div>
+        <div class="tools-value">
+          <span class="tag">Design System</span><span class="tag">Component Library</span><span class="tag">Design Tokens</span><span class="tag">Documentation</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Collaboration</div>
+        <div class="tools-value">
+          <span class="tag">Cross-functional Leadership</span><span class="tag">Design-Dev Syncs</span><span class="tag">Stakeholder Presentations</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <div class="tools-label">Domain</div>
+        <div class="tools-value">
+          <span class="tag">Fintech</span><span class="tag">Digital Lending</span><span class="tag">Mobile-first</span><span class="tag">Inclusive Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER CTA ===== -->
+<footer class="footer-cta">
+  <div class="container">
+    <div class="reveal">
+      <h2>Let's Talk</h2>
+      <p>I'd love to walk you through the details of this project and discuss how I can bring the same impact to your team.</p>
+      <a href="mailto:your.email@example.com" class="cta-btn">Get in Touch</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animate impact numbers on scroll
+const animateCounter = (el, target, suffix = '') => {
+  const isPercent = target < 100;
+  const duration = 1800;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    const current = Math.round(eased * target);
+    el.textContent = current + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const impactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const nums = entry.target.querySelectorAll('.impact-num');
+      nums[0] && animateCounter(nums[0], 62, '%');
+      nums[1] && animateCounter(nums[1], 70, '%');
+      nums[2] && animateCounter(nums[2], 3, 'x');
+    }
+  });
+}, { threshold: 0.3 });
+
+const impactGrid = document.querySelector('.impact-grid');
+if (impactGrid) impactObserver.observe(impactGrid);
+</script>
+
+</body>
+</html>

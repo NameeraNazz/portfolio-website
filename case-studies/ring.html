@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Ring Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-tokens.css">
+<style>
+  :root {
+    --accent: #2e5bff;
+    --accent-glow: #4d73ff;
+    --coral: #ff6b4a;
+    --coral-soft: #fff0ec;
+  }
+  .hero { background: var(--ink); }
+</style>
+</head>
+<body>
+
+<a href="../shell.html" class="back-btn">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  All Work
+</a>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-tag">UX Case Study</div>
+    <h1>Designing a Scalable<br>Design System<br>for <em>Ring</em></h1>
+    <p class="hero-subtitle">How I unified a fragmented fintech app serving 10M+ users into a cohesive, brand-forward experience — cutting design-to-dev handoff time by 3x.</p>
+    <div class="meta-bar">
+      <div class="meta-item"><label>Role</label><span>Lead UX/UI Designer</span></div>
+      <div class="meta-item"><label>Responsibility</label><span>End-to-End UX, UI & Design System</span></div>
+      <div class="meta-item"><label>Team</label><span>4 Members</span></div>
+      <div class="meta-item"><label>Timeline</label><span>1 Year</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="impact-strip">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="reveal"><div class="impact-num">62%</div><div class="impact-label">Faster Onboarding</div><div class="impact-desc">Streamlined flows reduced drop-off and time-to-activation</div></div>
+      <div class="reveal reveal-delay-1"><div class="impact-num">70%</div><div class="impact-label">Design Time Saved</div><div class="impact-desc">Reusable components eliminated redundant work across teams</div></div>
+      <div class="reveal reveal-delay-2"><div class="impact-num">3x</div><div class="impact-label">Faster Dev Handoff</div><div class="impact-desc">Documented tokens and specs in Figma + ZeroHeight</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container narrow">
+    <div class="reveal">
+      <div class="section-tag">Overview</div>
+      <h2>At a Glance</h2>
+      <p class="lead">Pay with Ring is a digital lending platform with 10M+ downloads, aiming to become India's next super-app for credit and payments. When I joined, the app felt like multiple products stitched together — inconsistent UI, no shared components, and slow delivery cycles.</p>
+      <p>I led the creation of a comprehensive design system from the ground up that unified the brand, accelerated product delivery, and measurably improved the user experience.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Problem</div>
+      <h2>The Challenge</h2>
+      <p class="narrow" style="margin-bottom: 0;">Ring's rapid growth created three critical design problems that were directly impacting business metrics:</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card reveal"><div class="challenge-num">01</div><h4>Fragmented Visual Identity</h4><p>Multiple designers contributed across verticals without a shared language. The app felt disjointed, eroding user trust in a financial product.</p></div>
+      <div class="challenge-card reveal reveal-delay-1"><div class="challenge-num">02</div><h4>No Standardised Components</h4><p>Every feature was designed from scratch, causing slow delivery, visual drift, and mounting design debt.</p></div>
+      <div class="challenge-card reveal reveal-delay-2"><div class="challenge-num">03</div><h4>Weak Brand Consistency</h4><p>Inconsistent patterns reduced recognition and user confidence — in a space where trust is everything.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Approach</div><h2>My Process</h2></div>
+    <div class="process-timeline">
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 1</div>
+        <h3>Research & Discovery</h3>
+        <p>I led a comprehensive immersion phase before touching any components — user interviews, stakeholder alignment, a full UI audit, and competitive benchmarking.</p>
+        <h4 style="font-size: 1rem; margin: 1.5rem 0 0.8rem; color: var(--ink);">Key Personas</h4>
+        <div class="persona-grid">
+          <div class="persona-card"><span class="persona-emoji">🎓</span><div class="persona-title">21-yr-old Student, Bangalore</div><p class="persona-need">Small loans for month-end cash crunch, courses, and unplanned expenses.</p></div>
+          <div class="persona-card"><span class="persona-emoji">👷</span><div class="persona-title">28-yr-old Daily-wage Worker, Mumbai</div><p class="persona-need">Quick loans for medical bills, school fees, and irregular pay gaps.</p></div>
+          <div class="persona-card"><span class="persona-emoji">🏪</span><div class="persona-title">39-yr-old Kirana Owner, Alwar</div><p class="persona-need">Working capital for inventory, supplier dues, and festival demand surges.</p></div>
+        </div>
+        <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Core User Needs</h4>
+        <ul class="needs-list">
+          <li><strong>Transparency & Trust:</strong> Clear loan terms, visible rates, no hidden charges, fair late fees, and timely reminders.</li>
+          <li><strong>Seamless Experience:</strong> Simple, mobile-first design with easy onboarding, local language support, and responsive service.</li>
+          <li><strong>Minimal Documentation:</strong> Quick disbursal with basic KYC (Aadhaar, PAN) — no heavy paperwork or credit history needed.</li>
+        </ul>
+        <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Stakeholder Vision</h4>
+        <p>Interviews with the CTO, CEO, Head of Marketing, and Product Manager revealed a shared ambition: build a super-app for UPI, loans, and bill payments that competes with Paytm and Google Pay — with fast design-to-development cycles and long-term brand stickiness.</p>
+        <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Competitive Benchmarking</h4>
+        <p>Studied OneCard, Google Pay, Paytm, PhonePe, and Simple. Key patterns: minimalist aesthetics build trust, transparent UX strengthens confidence, expense tracking gives control, and consistent brand elements boost recall.</p>
+      </div>
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 2</div>
+        <h3>Defining Design Principles</h3>
+        <p>From empathy mapping and research synthesis, I established three core principles that guided every decision:</p>
+        <div class="principle-grid">
+          <div class="principle-card"><div class="principle-icon">⚡</div><h4>Seamlessly Scalable</h4><p>Atomic design system, responsive adaptive components, and a comprehensive guide for every team.</p></div>
+          <div class="principle-card"><div class="principle-icon">🎨</div><h4>Distinct</h4><p>Vibrant palette, custom icons and illustrations inspired by local contexts, consistent visual language.</p></div>
+          <div class="principle-card"><div class="principle-icon">✨</div><h4>Hassle-Free</h4><p>Progressive disclosure, clear tooltips and states, modular components for predictable behaviours.</p></div>
+        </div>
+      </div>
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 3</div>
+        <h3>Visual Design Direction</h3>
+        <p>Explored multiple moodboards with the team. <strong>Bold & Vibrant</strong> won because it builds energy and trust reflecting financial empowerment, uses Ring's brand elements in transitions and micro-interactions, and features an illustration style designed for adaptability across all touchpoints.</p>
+      </div>
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 4</div>
+        <h3>Building the Design System</h3>
+        <p>With stakeholder buy-in, I led a structured three-stage build:</p>
+        <div class="build-steps">
+          <div class="build-step"><div class="build-step-num">01</div><h4>Audit</h4><p>Mapped all existing components, identified reusable elements, and documented redundancy and gaps across user flows.</p></div>
+          <div class="build-step"><div class="build-step-num">02</div><h4>Atomic Design</h4><p>Atoms → Molecules → Organisms → Templates. Colours, icons, typography up to full onboarding and repayment templates.</p></div>
+          <div class="build-step"><div class="build-step-num">03</div><h4>Design + Dev Sync</h4><p>Weekly Figma walkthroughs with engineering. All components documented in Figma and ZeroHeight.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Critical Thinking</div><h2>Key Decisions & Trade-offs</h2></div>
+    <div class="decision-list">
+      <div class="decision-item reveal"><div class="decision-choice"><em>Bold & Vibrant</em> over Safe & Minimal</div><p class="decision-reason">For fintech, minimalism is the safe choice. But Ring's young, underserved audience needed energy and approachability. The bold direction tested better in user validation and differentiated Ring from competitors.</p></div>
+      <div class="decision-item reveal"><div class="decision-choice"><em>Atomic Design</em> over Quick Patches</div><p class="decision-reason">Building atoms-first was slower upfront but paid off exponentially. Within months, new features that previously took weeks were shipping in days.</p></div>
+      <div class="decision-item reveal"><div class="decision-choice"><em>Weekly Dev Syncs</em> over Handoff Documents</div><p class="decision-reason">Instead of throwing specs over the wall, I established weekly Figma walkthroughs with engineers. This eliminated 90% of back-and-forth and built genuine cross-functional trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Reflection</div><h2>What I Learned</h2></div>
+    <div class="learning-grid">
+      <div class="learning-card reveal"><h4>Research before pixels</h4><p>The immersion phase felt slow, but it gave us conviction that saved months of iteration later.</p></div>
+      <div class="learning-card reveal reveal-delay-1"><h4>Design systems are team products</h4><p>The system only succeeded because I brought engineering along from day one — not after the fact.</p></div>
+      <div class="learning-card reveal reveal-delay-2"><h4>Context beats convention</h4><p>Fintech defaults to cold and minimal. Understanding our specific users gave us permission to be bold.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Toolkit</div><h2>Tools & Skills</h2></div>
+    <div class="tools-grid reveal">
+      <div class="tools-row"><div class="tools-label">Design Tools</div><div class="tools-value"><span class="tag">Figma</span><span class="tag">ZeroHeight</span><span class="tag">Adobe Creative Suite</span></div></div>
+      <div class="tools-row"><div class="tools-label">Methods</div><div class="tools-value"><span class="tag">User Interviews</span><span class="tag">Stakeholder Interviews</span><span class="tag">Competitive Benchmarking</span><span class="tag">Empathy Mapping</span><span class="tag">Atomic Design</span></div></div>
+      <div class="tools-row"><div class="tools-label">Deliverables</div><div class="tools-value"><span class="tag">Design System</span><span class="tag">Component Library</span><span class="tag">Design Tokens</span><span class="tag">Documentation</span></div></div>
+      <div class="tools-row"><div class="tools-label">Collaboration</div><div class="tools-value"><span class="tag">Cross-functional Leadership</span><span class="tag">Design-Dev Syncs</span><span class="tag">Stakeholder Presentations</span></div></div>
+      <div class="tools-row"><div class="tools-label">Domain</div><div class="tools-value"><span class="tag">Fintech</span><span class="tag">Digital Lending</span><span class="tag">Mobile-first</span><span class="tag">Inclusive Design</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-cta">
+  <div class="container">
+    <div class="reveal">
+      <h2>Let's Talk</h2>
+      <p>I'd love to walk you through the details of this project and discuss how I can bring the same impact to your team.</p>
+      <a href="mailto:khannameera95@gmail.com" class="cta-btn">Get in Touch</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const animateCounter = (el, target, suffix = '') => {
+  const duration = 1800;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+const impactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      const nums = entry.target.querySelectorAll('.impact-num');
+      nums[0] && animateCounter(nums[0], 62, '%');
+      nums[1] && animateCounter(nums[1], 70, '%');
+      nums[2] && animateCounter(nums[2], 3, 'x');
+    }
+  });
+}, { threshold: 0.3 });
+const impactGrid = document.querySelector('.impact-grid');
+if (impactGrid) impactObserver.observe(impactGrid);
+</script>
+
+</body>
+</html>
