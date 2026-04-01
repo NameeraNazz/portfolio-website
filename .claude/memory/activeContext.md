@@ -1,11 +1,17 @@
 # Active Context
 
-_Updated: 2026-03-31_
+_Updated: 2026-04-01_
 
 ## Current State
 Portfolio refactor to a modular monolith is in place, and `shell.html` now has Alpine-powered routing/lightbox interactions with local-file safety fallbacks.
 
 ## Recently Completed
+- Added `serve-live.sh` — `npx live-server` watches project files and reloads the browser on HTML/CSS/image (etc.) changes; same `PORT` / `BIND` env vars as `serve.sh`; requires Node.js; `./serve.sh` remains zero-deps fallback
+- `design-tokens.css`: `.hero h1 em` accent + `em:not(.hero-accent-plain)` italic; `em.hero-accent-plain` roman; `#content .hero…` for shell injection; `shell.html` links `design-tokens.css?v=3` to bust cache; `ring.html` includes matching `<style>` in body so injected fragments still get rules if CSS is cached
+- `shell.html` case study `fetch()`: added `{ cache: 'no-store' }` so edits to `case-studies/*.html` show after refresh instead of a stale cached response
+- `case-studies/ring.html` hero headline: removed `<em>` around “Ring” so the word renders in normal (non-italic) type
+- Added root `index.html` — redirects to `shell.html` so `http://localhost:PORT/` is not a directory listing under Python’s static server
+- Added `serve.sh` — frees the chosen port (default `8000`) then runs `python3 -m http.server --bind 127.0.0.1` from the project root; `PORT=3000` / `BIND=0.0.0.0` for overrides
 - Created `design-tokens.css` with shared tokens, layout, components, animations, and responsive rules
 - Created `shell.html` as the new homepage shell with nav, content area, and footer
 - Created `case-studies/ring.html`, `case-studies/wayid.html`, and `case-studies/bloom.html`

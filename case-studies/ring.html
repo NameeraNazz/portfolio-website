@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Study — Ring Design System</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../design-tokens.css?v=3">
 <style>
   :root {
     --accent: #2e5bff;
@@ -17,6 +17,10 @@
 </style>
 </head>
 <body>
+<style>
+#content .hero h1 em.hero-accent-plain,
+.hero h1 em.hero-accent-plain { font-style: normal; color: var(--accent-glow); }
+</style>
 
 <a href="../shell.html" class="back-btn">
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -26,7 +30,7 @@
 <header class="hero">
   <div class="container hero-inner">
     <div class="hero-tag">UX Case Study</div>
-    <h1>Designing a Scalable<br>Design System<br>for <em>Ring</em></h1>
+    <h1>Designing a Scalable<br>Design System<br>for <em class="hero-accent-plain">Ring</em></h1>
     <p class="hero-subtitle">How I unified a fragmented fintech app serving 10M+ users into a cohesive, brand-forward experience — cutting design-to-dev handoff time by 3x.</p>
     <div class="meta-bar">
       <div class="meta-item"><label>Role</label><span>Lead UX/UI Designer</span></div>

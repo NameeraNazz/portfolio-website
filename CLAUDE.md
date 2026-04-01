@@ -22,6 +22,8 @@ Do not write any code until all three files have been read.
 | `case-studies/ring.html`  | Case study: Ring fintech design system         |
 | `case-studies/wayid.html` | Case study: Way.id insurance app redesign      |
 | `case-studies/bloom.html` | Case study: Bloom analytics onboarding         |
+| `serve.sh`                | Local static server (Python)                   |
+| `serve-live.sh`           | Dev server with live reload (Node + npx)       |
 
 
 ---

@@ -34,6 +34,7 @@
 - Base font size: `17px`, line-height: `1.7`
 - Font smoothing: `-webkit-font-smoothing: antialiased`
 - Never substitute fonts.
+- Case study hero (`.hero h1 em`): accent highlight uses `color: var(--accent-glow)` with italic by default. Add class `hero-accent-plain` on `<em>` for the same accent color with `font-style: normal` (e.g. brand names).
 
 ---
 

@@ -170,7 +170,18 @@ body::before {
   animation: slideUp 0.9s var(--ease-out) 0.5s forwards;
 }
 .hero h1 em {
+  color: var(--accent-glow);
+}
+/* Italic only when not using roman accent (avoids fighting UA + overrides in shell) */
+.hero h1 em:not(.hero-accent-plain) {
   font-style: italic;
+}
+.hero h1 em.hero-accent-plain {
+  font-style: normal;
+}
+/* Shell: case study HTML is injected into #content — scope ensures this wins over stale cache / order */
+#content .hero h1 em.hero-accent-plain {
+  font-style: normal;
   color: var(--accent-glow);
 }
 .hero-subtitle {
