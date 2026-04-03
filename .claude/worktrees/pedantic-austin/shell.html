@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nameera Nazz — Senior Product Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-tokens.css">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  /* Homepage overrides */
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--body);
+    background: var(--white);
+    font-size: 17px;
+  }
+  body::before { display: none; }
+
+  [x-cloak] { display: none !important; }
+
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 15, 26, 0.82);
+  }
+
+  .lightbox-panel {
+    position: relative;
+    width: min(920px, 100%);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .lightbox-media {
+    min-height: 360px;
+    background: var(--surface);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .lightbox-caption {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body x-data="portfolioApp()" x-init="init()" x-on:keydown.escape.window="closeLightbox()">
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">Nameera<span>.</span></a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="NameeraNazz_Resume.pdf" download class="nav-resume-btn">↓ Download Resume</a></li>
+      </ul>
+      <a href="NameeraNazz_Resume.pdf" download class="nav-resume-btn">↓ Resume</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<template x-ref="homeTemplate">
+
+<section class="home-hero" id="home">
+  <div class="container">
+    <div class="hero-greeting">Hello, I'm Nameera Nazz</div>
+    <h1>I design products<br>people <em>actually</em><br><span class="accent">trust &amp; love</span></h1>
+    <p class="hero-bio">Senior Product Designer with 6+ years shaping SaaS and consumer products. An NIT engineering grad who transitioned into design through self-learning — combining analytical problem-solving with creative design thinking to build experiences that drive adoption and business growth.</p>
+    <div class="hero-actions">
+      <a href="mailto:khannameera95@gmail.com" class="btn btn-primary">✉ Get in Touch</a>
+      <a href="#work" class="btn btn-outline">↓ View Work</a>
+    </div>
+    <div class="hero-links">
+      <a href="https://in.linkedin.com/in/nazz-nameera" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://bento.me/nameeranazz2134" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5 13h-4v4a1 1 0 01-2 0v-4H7a1 1 0 010-2h4V7a1 1 0 012 0v4h4a1 1 0 010 2z"/></svg>
+        Portfolio
+      </a>
+      <a href="tel:+918825347613">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.07 21 3 13.93 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.31.03.66-.25.94l-2.2 2.28z"/></svg>
+        +91-8825347613
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="work">
+  <div class="container">
+    <div class="section-header home-reveal">
+      <div class="section-label">Selected Work</div>
+      <h2>Case Studies</h2>
+      <p>End-to-end product design that drives measurable business impact.</p>
+    </div>
+    <div class="case-studies">
+      <a class="case-card home-reveal" href="case-studies/ring.html">
+        <div class="case-visual">
+          <div class="case-visual-bg"></div>
+          <div class="case-visual-content">
+            <div class="logo-text">Ring</div>
+            <div class="tagline">Digital lending platform · 10M+ users · India</div>
+          </div>
+        </div>
+        <div class="case-info">
+          <div class="case-tags">
+            <span class="case-tag fintech">Fintech</span>
+            <span class="case-tag system">Design System</span>
+          </div>
+          <h3>Designing a Scalable Design System for Ring</h3>
+          <p class="case-desc">Unified a fragmented lending app into a cohesive, brand-forward experience — building a design system from the ground up that accelerated delivery and supported Ring's super-app ambitions.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">62%</div><div class="lbl">Faster onboarding</div></div>
+            <div class="case-metric"><div class="val">70%</div><div class="lbl">Design time saved</div></div>
+            <div class="case-metric"><div class="val">3×</div><div class="lbl">Faster dev handoff</div></div>
+          </div>
+          <span class="case-cta">Read case study →</span>
+        </div>
+      </a>
+      <a class="case-card home-reveal reveal-d1" href="case-studies/wayid.html">
+        <div class="case-visual">
+          <div class="case-visual-bg"></div>
+          <div class="case-visual-content">
+            <div class="logo-text">Way.id</div>
+            <div class="tagline">Insurance platform · Prudential JV · Indonesia</div>
+          </div>
+        </div>
+        <div class="case-info">
+          <div class="case-tags">
+            <span class="case-tag insurtech">InsurTech</span>
+            <span class="case-tag redesign">App Redesign</span>
+          </div>
+          <h3>Simplifying Insurance for the Digital Age</h3>
+          <p class="case-desc">Redesigned Way.id's mobile app — a Prudential × PFI Mega Life joint venture — into a trust-driven platform that turned confused browsers into confident insurance buyers across Indonesia.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">3×</div><div class="lbl">Lead generation</div></div>
+            <div class="case-metric"><div class="val">≤2</div><div class="lbl">Clicks to any action</div></div>
+            <div class="case-metric"><div class="val">↑40%</div><div class="lbl">Page engagement</div></div>
+          </div>
+          <span class="case-cta">Read case study →</span>
+        </div>
+      </a>
+      <a class="case-card home-reveal reveal-d1" href="case-studies/bloom.html">
+        <div class="case-visual">
+          <div class="case-visual-bg"></div>
+          <div class="case-visual-content">
+            <div class="logo-text">Bloom</div>
+            <div class="tagline">Shopify analytics platform · SaaS · Global</div>
+          </div>
+        </div>
+        <div class="case-info">
+          <div class="case-tags">
+            <span class="case-tag saas">SaaS</span>
+            <span class="case-tag product">Onboarding</span>
+          </div>
+          <h3>The Onboarding Paradox — How Blocking Access Improved Retention</h3>
+          <p class="case-desc">When a 30-minute data sync killed new user retention, the counterintuitive fix was to block app access entirely — replacing freedom with clarity and turning a frustrating wait into productive onboarding.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">60%</div><div class="lbl">More returning users</div></div>
+            <div class="case-metric"><div class="val">30→48%</div><div class="lbl">Return rate</div></div>
+            <div class="case-metric"><div class="val">3</div><div class="lbl">Design iterations</div></div>
+          </div>
+          <span class="case-cta">Read case study →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</template>
+
+<main id="content" x-ref="content" x-html="contentHtml" x-on:click="handleContentClick($event)"></main>
+
+<footer class="footer">
+  <div class="container">
+    <h2>Let's work together</h2>
+    <p>Looking for a senior designer who ships? I'd love to chat about your next project.</p>
+    <div class="cta-buttons">
+      <a href="mailto:khannameera95@gmail.com" class="btn btn-primary">✉ khannameera95@gmail.com</a>
+      <a href="tel:+918825347613" class="btn btn-outline">📞 +91-8825347613</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://in.linkedin.com/in/nazz-nameera" target="_blank">LinkedIn</a>
+      <a href="https://bento.me/nameeranazz2134" target="_blank">Portfolio</a>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function portfolioApp() {
+  return {
+    contentHtml: '',
+    lightboxOpen: false,
+    lightboxTitle: '',
+    lightboxImage: '',
+    lightboxGradient: '',
+    isLoadingRoute: false,
+
+    init() {
+      this.contentHtml = this.$refs.homeTemplate.innerHTML;
+      this.setupChromeInteractions();
+      this.refreshInteractiveSections();
+      const initialRoute = window.location.hash.replace('#', '');
+      if (initialRoute.startsWith('case-studies/')) {
+        this.loadRoute(initialRoute, false);
+      } else if (initialRoute === 'home' || initialRoute === 'work') {
+        this.navigateHomeSection(initialRoute);
+      }
+      window.addEventListener('hashchange', () => {
+        const route = window.location.hash.replace('#', '');
+        if (!route || route.startsWith('case-studies/')) {
+          this.loadRoute(route || 'shell.html', false);
+        } else if (route === 'home' || route === 'work') {
+          this.navigateHomeSection(route);
+        }
+      });
+    },
+
+    setupChromeInteractions() {
+      const nav = document.getElementById('nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+        this.updateActiveNavLink();
+      });
+
+      document.getElementById('navToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+      });
+
+      document.querySelectorAll('.nav-links a').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+          const href = anchor.getAttribute('href') || '';
+          document.getElementById('navLinks').classList.remove('open');
+
+          if (href === '#home' || href === '#work') {
+            event.preventDefault();
+            const sectionId = href.slice(1);
+            if (window.location.hash === href) {
+              this.navigateHomeSection(sectionId);
+            } else {
+              window.location.hash = sectionId;
+            }
+          }
+        });
+      });
+    },
+
+    navigateHomeSection(sectionId = 'home') {
+      const scrollToSection = () => {
+        this.$nextTick(() => {
+          const section = this.$refs.content.querySelector(`#${sectionId}`);
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          this.updateActiveNavLink();
+        });
+      };
+
+      if (!this.$refs.content.querySelector('#home')) {
+        this.contentHtml = this.$refs.homeTemplate.innerHTML;
+        this.refreshInteractiveSections();
+      }
+      scrollToSection();
+    },
+
+    updateActiveNavLink() {
+      const sections = this.$refs.content.querySelectorAll('section[id]');
+      const navAnchors = document.querySelectorAll('.nav-link');
+      let current = '';
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+      });
+      navAnchors.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    },
+
+    handleContentClick(event) {
+      const routeAnchor = event.target.closest('a[href]');
+      if (routeAnchor) {
+        const href = routeAnchor.getAttribute('href') || '';
+        if (href.startsWith('case-studies/') || href === '../shell.html' || href === 'shell.html') {
+          event.preventDefault();
+          this.loadRoute(href);
+          return;
+        }
+      }
+
+      const imageNode = event.target.closest('img');
+      if (imageNode && this.$refs.content.contains(imageNode)) {
+        event.preventDefault();
+        this.openLightbox({
+          image: imageNode.currentSrc || imageNode.src,
+          title: imageNode.alt || 'Case Study Image'
+        });
+      }
+    },
+
+    async loadRoute(targetHref, updateHash = true) {
+      const normalized = targetHref === '../shell.html' || targetHref === 'shell.html' ? 'shell.html' : targetHref;
+
+      if (window.location.protocol === 'file:' && normalized.startsWith('case-studies/')) {
+        window.location.href = normalized;
+        return;
+      }
+
+      if (normalized === 'shell.html') {
+        this.contentHtml = this.$refs.homeTemplate.innerHTML;
+        if (updateHash) window.location.hash = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.refreshInteractiveSections();
+        return;
+      }
+
+      if (this.isLoadingRoute) return;
+      this.isLoadingRoute = true;
+
+      try {
+        const response = await fetch(normalized);
+        if (!response.ok) throw new Error(`Failed to load ${normalized}`);
+
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        this.contentHtml = doc.body ? doc.body.innerHTML : html;
+        if (updateHash) window.location.hash = normalized;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.refreshInteractiveSections();
+      } catch (error) {
+        console.error(error);
+        if (normalized.startsWith('case-studies/')) {
+          window.location.href = normalized;
+        }
+      } finally {
+        this.isLoadingRoute = false;
+      }
+    },
+
+    refreshInteractiveSections() {
+      this.$nextTick(() => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        this.$refs.content.querySelectorAll('.home-reveal, .reveal').forEach((element) => observer.observe(element));
+        this.$refs.content.querySelectorAll('script').forEach((scriptTag) => {
+          const replacement = document.createElement('script');
+          replacement.textContent = scriptTag.textContent;
+          scriptTag.replaceWith(replacement);
+        });
+        this.updateActiveNavLink();
+      });
+    },
+
+    openLightbox({ image = '', title = 'Case Study Image', gradient = '' }) {
+      this.lightboxImage = image;
+      this.lightboxTitle = title;
+      this.lightboxGradient = gradient;
+      this.lightboxOpen = true;
+      document.body.style.overflow = 'hidden';
+    },
+
+    closeLightbox() {
+      this.lightboxOpen = false;
+      this.lightboxImage = '';
+      this.lightboxGradient = '';
+      document.body.style.overflow = '';
+    }
+  };
+}
+</script>
+
+<div
+  x-cloak
+  class="lightbox-overlay"
+  x-show="lightboxOpen"
+  x-transition.opacity.duration.700ms
+  x-on:click.self="closeLightbox()"
+>
+  <div class="lightbox-panel" x-transition.scale.duration.700ms>
+    <button class="lightbox-close" x-on:click="closeLightbox()" aria-label="Close image popup">&times;</button>
+    <template x-if="lightboxImage">
+      <div class="lightbox-media" :style="`background-image: url('${lightboxImage}')`"></div>
+    </template>
+    <template x-if="!lightboxImage">
+      <div class="lightbox-media" :style="`background-image: ${lightboxGradient}`"></div>
+    </template>
+    <div class="lightbox-caption" x-text="lightboxTitle"></div>
+  </div>
+</div>
+
+</body>
+</html>

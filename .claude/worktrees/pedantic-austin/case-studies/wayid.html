@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Way.id Insurance Redesign</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-tokens.css">
+<style>
+  :root {
+    --accent: #3b5bdb;
+    --accent-glow: #5a78f0;
+    --accent-soft: #e8edff;
+    --coral: #ff6b35;
+    --coral-soft: #fff4ef;
+    --teal: #12b886;
+    --teal-soft: #e6fcf5;
+  }
+  .hero { background: linear-gradient(165deg, #0f0f1a 0%, #1a1a3e 40%, #3b5bdb 100%); }
+  .hero::before { width: 650px; height: 650px; background: radial-gradient(circle, rgba(59,91,219,0.35) 0%, transparent 70%); top: -220px; right: -120px; opacity: 1; animation-duration: 14s; }
+  .hero::after { width: 450px; height: 450px; opacity: 0.1; bottom: -120px; left: -100px; animation-duration: 17s; }
+  .hero-tag { color: rgba(255,255,255,0.5); }
+  .hero-tag::before { background: rgba(255,255,255,0.4); }
+  .impact-strip::before { background: repeating-linear-gradient(90deg, transparent, transparent 25%, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.05) 25.1%); }
+  .impact-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .impact-num { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .impact-desc { max-width: 220px; font-size: 0.82rem; }
+  .challenge-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-timeline::before { background: linear-gradient(to bottom, var(--accent), var(--teal), var(--coral)); }
+</style>
+</head>
+<body>
+
+<a href="../shell.html" class="back-btn">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  All Work
+</a>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-tag">UX Case Study</div>
+    <h1>Simplifying Insurance<br>for the <em>Digital Age</em></h1>
+    <p class="hero-subtitle">How I redesigned Way.id — a Prudential &times; PFI Mega Life joint venture — into a modern, trust-driven insurance platform that transformed leads into conversions across Indonesia.</p>
+    <div class="meta-bar">
+      <div class="meta-item"><label>Role</label><span>Senior Designer</span></div>
+      <div class="meta-item"><label>Responsibility</label><span>End-to-End UX & UI</span></div>
+      <div class="meta-item"><label>Team</label><span>Solo Designer</span></div>
+      <div class="meta-item"><label>Timeline</label><span>4 Months</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="impact-strip">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="reveal"><div class="impact-num" data-target="40" data-suffix="%">0%</div><div class="impact-label">More Leads Generated</div><div class="impact-desc">Improved trust signals and simplified flows drove higher conversions</div></div>
+      <div class="reveal reveal-delay-1"><div class="impact-num" data-target="60" data-suffix="%">0%</div><div class="impact-label">Faster Task Completion</div><div class="impact-desc">Cleaner navigation put key actions within two clicks</div></div>
+      <div class="reveal reveal-delay-2"><div class="impact-num" data-target="2" data-suffix="x">0x</div><div class="impact-label">Higher Engagement</div><div class="impact-desc">AI assistant and premium calculator drove deeper product exploration</div></div>
+      <div class="reveal reveal-delay-3"><div class="impact-num" data-target="4" data-suffix=" mo">0 mo</div><div class="impact-label">Delivered In</div><div class="impact-desc">Complete redesign from research to final handoff as sole designer</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container narrow">
+    <div class="reveal">
+      <div class="section-tag">Overview</div>
+      <h2>At a Glance</h2>
+      <p class="lead">Way.id is a joint venture between Prudential and PFI Mega Life Insurance, focused on transforming the insurance experience in Indonesia. Their existing app attracted traffic but struggled to convert visitors into leads — the experience felt outdated, confusing, and lacked the trust signals essential for financial products.</p>
+      <p>As the sole senior designer, I owned the complete redesign — from deep user research and competitive analysis through to a modern, mobile-first platform that made insurance simpler, more transparent, and genuinely engaging for Millennials and Gen Z users.</p>
+    </div>
+  </div>
+</section>
+
+<div class="context-banner">
+  <div class="container">
+    <div class="context-inner reveal">
+      <div>
+        <h3>The Market Reality</h3>
+        <p>Insurance is often viewed as complex and confusing, leaving users uncertain about policies, claims, and benefits. With Millennials and Gen Z shaping digital trends in Indonesia, there's a growing demand for fast, simple, and seamless service experiences. Despite attracting traffic, the existing Way.id app struggled with generating leads and driving conversions.</p>
+      </div>
+      <div style="display:flex; gap:1rem;">
+        <div class="context-stat"><span class="big">70%</span><span>of Indonesia's population is under 40</span></div>
+        <div class="context-stat"><span class="big">Low</span><span>insurance penetration despite rising digital adoption</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Problem</div><h2>The Challenge</h2><p class="narrow" style="margin-bottom:0;">A design audit, user interviews, and stakeholder conversations revealed four core issues killing conversions:</p></div>
+    <div class="challenge-grid">
+      <div class="challenge-card reveal"><div class="challenge-icon">🛡️</div><h4>No Trust Signals</h4><p>Despite Prudential's credibility as a joint venture partner, the app failed to leverage brand trust — the most critical factor in financial product adoption.</p></div>
+      <div class="challenge-card reveal reveal-delay-1"><div class="challenge-icon">🎨</div><h4>Inconsistent Design</h4><p>The visual design lacked coherence and appeal, failing to encourage exploration or clicks. It felt outdated in a market dominated by modern fintech apps.</p></div>
+      <div class="challenge-card reveal reveal-delay-2"><div class="challenge-icon">🧭</div><h4>Poor Navigation</h4><p>Users struggled to understand and compare insurance options. Key benefits were buried, and the information architecture made decision-making difficult.</p></div>
+      <div class="challenge-card reveal reveal-delay-3"><div class="challenge-icon">🔐</div><h4>Broken Login Flow</h4><p>Returning customers hit a login prompt only when clicking "Buy Now" — a jarring interruption that caused drop-offs at the most critical conversion moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Approach</div><h2>My Process</h2></div>
+    <div class="process-timeline">
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 1</div>
+        <h3>Research & Discovery</h3>
+        <p>I began with a deep dive into user behaviours, pain points, and expectations — conducting a design audit of the existing app, user and stakeholder interviews, and a thorough competitive analysis.</p>
+        <h4 style="font-size:1rem; margin:1.5rem 0 0.8rem; color:var(--ink);">Competitive Benchmarking</h4>
+        <p>Studied Lemonade, Geico, PasarPolis, Sun Life, Digit, and Allianz — both inside and outside Indonesia — to identify what leaders were doing better:</p>
+        <div class="competitor-grid">
+          <div class="competitor-insight"><strong>AI-Powered Simplicity:</strong> Companies like Lemonade and Digit use chatbots to guide users through policy selection in a conversational, frictionless flow.</div>
+          <div class="competitor-insight"><strong>Interactive Tools:</strong> Sun Life provides calculators and planning tools that help users understand their needs and financial goals before purchasing.</div>
+          <div class="competitor-insight"><strong>Personalisation & Transparency:</strong> Clear pricing and personalised recommendations foster trust and empower users to make informed decisions.</div>
+          <div class="competitor-insight"><strong>Real-time Claim Tracking:</strong> Leading apps offer efficient claims with live status updates, giving users control and confidence throughout the process.</div>
+        </div>
+      </div>
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 2</div>
+        <h3>Defining the Solution</h3>
+        <p>Research-driven insights led me to establish four design principles that guided every decision:</p>
+        <div class="solution-principles">
+          <div class="solution-principle"><div class="solution-icon">🧭</div><h4>Simplified Navigation</h4><p>Cleaner hierarchical structure — policy details, claims, and support always within two clicks.</p></div>
+          <div class="solution-principle"><div class="solution-icon">📱</div><h4>Mobile-First</h4><p>Responsive, mobile-friendly experience recognising Indonesia's mobile-dominant user base.</p></div>
+          <div class="solution-principle"><div class="solution-icon">👁️</div><h4>Clear Visual Hierarchy</h4><p>Structured layout and thoughtful colour scheme to improve readability and decision-making.</p></div>
+          <div class="solution-principle"><div class="solution-icon">🛡️</div><h4>Brand-Driven Trust</h4><p>Strategic integration of Prudential's brand elements to reinforce reliability and familiarity.</p></div>
+        </div>
+      </div>
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 3</div>
+        <h3>Designing Key Features</h3>
+        <p>I designed six high-impact features that directly addressed user pain points and business goals:</p>
+        <div class="feature-grid">
+          <div class="feature-card"><span class="feature-emoji">🧮</span><h4>Premium Calculator</h4><p>Helps users understand their premium and coverage options before scheduling a call with an agent — building confidence pre-purchase.</p></div>
+          <div class="feature-card"><span class="feature-emoji">🤖</span><h4>Meli — AI Assistant</h4><p>An AI chatbot that helps users resolve queries and assists with product purchases in a conversational, guided flow.</p></div>
+          <div class="feature-card"><span class="feature-emoji">🃏</span><h4>Product Cards</h4><p>Redesigned cards highlighting benefits, offers, and premium amounts for easy comparison and decision-making.</p></div>
+          <div class="feature-card"><span class="feature-emoji">⭐</span><h4>Product USP Highlights</h4><p>Key selling points surfaced prominently on product pages to capture user attention immediately.</p></div>
+          <div class="feature-card"><span class="feature-emoji">📋</span><h4>Policy Dashboard</h4><p>A clear policy card system for users to track purchases, due dates, and coverage status at a glance.</p></div>
+          <div class="feature-card"><span class="feature-emoji">🔑</span><h4>Early Login Flow</h4><p>Moved authentication earlier in the journey, eliminating the jarring "Buy Now" interruption that killed conversions.</p></div>
+        </div>
+      </div>
+      <div class="timeline-phase reveal">
+        <div class="timeline-dot"></div>
+        <div class="phase-tag">Phase 4</div>
+        <h3>Design Handoff & Validation</h3>
+        <p>Delivered comprehensive design specs, interactive prototypes, and component documentation. Conducted usability testing with target users to validate key flows before engineering handoff, ensuring the final product matched user expectations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Critical Thinking</div><h2>Key Decisions & Trade-offs</h2></div>
+    <div class="decision-list">
+      <div class="decision-item reveal"><div class="decision-choice"><em>AI Assistant</em> over Static FAQ</div><p class="decision-reason">Insurance is complex. Instead of burying answers in a help section, I designed Meli as a conversational AI that guides users through product selection — reducing cognitive load and mimicking the trust of speaking with a human agent.</p></div>
+      <div class="decision-item reveal"><div class="decision-choice"><em>Brand-Forward Trust</em> over Trendy Minimalism</div><p class="decision-reason">While competitors leaned into startup aesthetics, I strategically integrated Prudential's brand equity throughout the experience. In insurance, institutional trust outweighs visual novelty — especially for first-time digital buyers.</p></div>
+      <div class="decision-item reveal"><div class="decision-choice"><em>Calculator-First</em> over Agent-First</div><p class="decision-reason">Users wanted to understand costs before talking to anyone. The premium calculator let them explore options independently, building confidence that made them more likely to schedule a call — improving both lead quality and conversion rates.</p></div>
+      <div class="decision-item reveal"><div class="decision-choice"><em>Early Authentication</em> over Late Login</div><p class="decision-reason">Moving login earlier in the flow was counterintuitive — but testing showed that users who authenticated early had significantly higher completion rates than those interrupted at checkout. Context matters more than convention.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Reflection</div><h2>What I Learned</h2></div>
+    <div class="learning-grid">
+      <div class="learning-card reveal"><h4>Trust is the product</h4><p>In insurance, design isn't just about usability — it's about convincing people to part with money for something intangible. Every pixel must earn trust.</p></div>
+      <div class="learning-card reveal reveal-delay-1"><h4>Solo ownership demands ruthless prioritisation</h4><p>As the only designer on a 4-month timeline, I learned to focus on the highest-impact flows first and resist the temptation to perfect every screen equally.</p></div>
+      <div class="learning-card reveal reveal-delay-2"><h4>Test assumptions early</h4><p>The early login decision contradicted UX best practices — but user testing proved it right for this context. Data beats dogma, every time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="reveal"><div class="section-tag">Toolkit</div><h2>Tools & Skills</h2></div>
+    <div class="tools-grid reveal">
+      <div class="tools-row"><div class="tools-label">Design Tools</div><div class="tools-value"><span class="tag">Figma</span><span class="tag">Adobe Creative Suite</span><span class="tag">Protopie</span></div></div>
+      <div class="tools-row"><div class="tools-label">Methods</div><div class="tools-value"><span class="tag">Design Audit</span><span class="tag">User Interviews</span><span class="tag">Stakeholder Interviews</span><span class="tag">Competitive Analysis</span><span class="tag">Usability Testing</span></div></div>
+      <div class="tools-row"><div class="tools-label">Deliverables</div><div class="tools-value"><span class="tag">Full App Redesign</span><span class="tag">Interactive Prototypes</span><span class="tag">Design Specs</span><span class="tag">Component Library</span></div></div>
+      <div class="tools-row"><div class="tools-label">Collaboration</div><div class="tools-value"><span class="tag">Cross-functional Communication</span><span class="tag">Stakeholder Presentations</span><span class="tag">Dev Handoff</span></div></div>
+      <div class="tools-row"><div class="tools-label">Domain</div><div class="tools-value"><span class="tag">InsurTech</span><span class="tag">Digital Insurance</span><span class="tag">Mobile-First</span><span class="tag">AI Chatbot Design</span><span class="tag">Indonesian Market</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-cta">
+  <div class="container">
+    <div class="reveal">
+      <h2>Let's Talk</h2>
+      <p>I'd love to walk you through this project and discuss how I can bring the same impact to your team.</p>
+      <a href="mailto:khannameera95@gmail.com" class="cta-btn">Get in Touch</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const animateCounter = (el, target, suffix = '') => {
+  const duration = 1800;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+const impactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      entry.target.querySelectorAll('.impact-num').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target), el.dataset.suffix || '');
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const impactGrid = document.querySelector('.impact-grid');
+if (impactGrid) impactObserver.observe(impactGrid);
+</script>
+
+</body>
+</html>

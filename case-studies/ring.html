@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Study — Ring Design System</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../design-tokens.css?v=3">
+<link rel="stylesheet" href="../design-tokens.css?v=4">
 <style>
   :root {
     --accent: #2e5bff;
@@ -14,6 +14,54 @@
     --coral-soft: #fff0ec;
   }
   .hero { background: var(--ink); }
+  .hero h1 {
+    font-size: calc(clamp(2.8rem, 6.5vw, 5.5rem) - 8px);
+  }
+  .hero-subtitle {
+    font-size: 20px;
+  }
+
+  /* Card lift */
+  .build-step {
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
+                box-shadow 0.35s cubic-bezier(0.16,1,0.3,1);
+    cursor: default;
+  }
+  .build-step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(46,91,255,0.14);
+  }
+  .decision-item {
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
+                box-shadow 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .decision-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  }
+
+  .overview-glance {
+    padding-bottom: 8px;
+  }
+
+  .challenge-intro {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .persona-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .persona-avatar--p3 {
+    object-position: center 25%;
+    filter: saturate(0.88) contrast(1.04);
+  }
 </style>
 </head>
 <body>
@@ -51,15 +99,19 @@
   </div>
 </div>
 
-<section>
-  <div class="container narrow">
+<section class="overview-glance">
+  <div class="container">
     <div class="reveal">
       <div class="section-tag">Overview</div>
       <h2>At a Glance</h2>
-      <p class="lead">Pay with Ring is a digital lending platform with 10M+ downloads, aiming to become India's next super-app for credit and payments. When I joined, the app felt like multiple products stitched together — inconsistent UI, no shared components, and slow delivery cycles.</p>
+      <p>Pay with Ring is a digital lending platform with 10M+ downloads, aiming to become India's next super-app for credit and payments. When I joined, the app felt like multiple products stitched together — inconsistent UI, no shared components, and slow delivery cycles.</p>
       <p>I led the creation of a comprehensive design system from the ground up that unified the brand, accelerated product delivery, and measurably improved the user experience.</p>
     </div>
   </div>
+</section>
+
+<section class="ds-image-section ds-image-section--contained" aria-label="Ring app before redesign">
+  <img src="../images/ring/Ring old app.png" alt="Ring old app">
 </section>
 
 <section class="alt">
@@ -67,7 +119,7 @@
     <div class="reveal">
       <div class="section-tag">Problem</div>
       <h2>The Challenge</h2>
-      <p class="narrow" style="margin-bottom: 0;">Ring's rapid growth created three critical design problems that were directly impacting business metrics:</p>
+      <p class="challenge-intro">Ring's rapid growth created three critical design problems that were directly impacting business metrics:</p>
     </div>
     <div class="challenge-grid">
       <div class="challenge-card reveal"><div class="challenge-num">01</div><h4>Fragmented Visual Identity</h4><p>Multiple designers contributed across verticals without a shared language. The app felt disjointed, eroding user trust in a financial product.</p></div>
@@ -88,9 +140,51 @@
         <p>I led a comprehensive immersion phase before touching any components — user interviews, stakeholder alignment, a full UI audit, and competitive benchmarking.</p>
         <h4 style="font-size: 1rem; margin: 1.5rem 0 0.8rem; color: var(--ink);">Key Personas</h4>
         <div class="persona-grid">
-          <div class="persona-card"><span class="persona-emoji">🎓</span><div class="persona-title">21-yr-old Student, Bangalore</div><p class="persona-need">Small loans for month-end cash crunch, courses, and unplanned expenses.</p></div>
-          <div class="persona-card"><span class="persona-emoji">👷</span><div class="persona-title">28-yr-old Daily-wage Worker, Mumbai</div><p class="persona-need">Quick loans for medical bills, school fees, and irregular pay gaps.</p></div>
-          <div class="persona-card"><span class="persona-emoji">🏪</span><div class="persona-title">39-yr-old Kirana Owner, Alwar</div><p class="persona-need">Working capital for inventory, supplier dues, and festival demand surges.</p></div>
+          <div class="persona-card">
+            <div class="persona-avatar-wrap">
+              <img class="persona-avatar" src="../images/ring/Persona%201.png" alt="Portrait of the student persona" width="112" height="112">
+            </div>
+            <div class="persona-body">
+              <div class="persona-meta">
+                <span>21 yr old</span>
+                <span class="persona-meta-divider" aria-hidden="true">|</span>
+                <span>3rd-year BBA student</span>
+                <span class="persona-meta-divider" aria-hidden="true">|</span>
+                <span>Bangalore</span>
+              </div>
+              <p class="persona-need">Needs small loans to manage month-end cash crunch and unplanned expenses (travel, sales, repairs, courses, etc.)</p>
+            </div>
+          </div>
+          <div class="persona-card">
+            <div class="persona-avatar-wrap">
+              <img class="persona-avatar" src="../images/ring/Persona%202.png" alt="Portrait of the kirana store owner persona" width="112" height="112">
+            </div>
+            <div class="persona-body">
+              <div class="persona-meta">
+                <span>39 yr old</span>
+                <span class="persona-meta-divider" aria-hidden="true">|</span>
+                <span>Small kirana store</span>
+                <span class="persona-meta-divider" aria-hidden="true">|</span>
+                <span>Alwar, RJ</span>
+              </div>
+              <p class="persona-need">Needs quick working capital for seasonal demand surges, inventory, supplier dues, and festival orders.</p>
+            </div>
+          </div>
+          <div class="persona-card">
+            <div class="persona-avatar-wrap">
+              <img class="persona-avatar persona-avatar--p3" src="../images/ring/Persona%203.png" alt="Portrait of the daily-wage worker persona" width="112" height="112">
+            </div>
+            <div class="persona-body">
+              <div class="persona-meta">
+                <span>28 yr old</span>
+                <span class="persona-meta-divider" aria-hidden="true">|</span>
+                <span>Daily-wage worker</span>
+                <span class="persona-meta-divider" aria-hidden="true">|</span>
+                <span>Mumbai</span>
+              </div>
+              <p class="persona-need">Needs quick loans to manage family expenses, urgent costs like medical bills and school fees, and cash gaps caused by irregular pay.</p>
+            </div>
+          </div>
         </div>
         <h4 style="font-size: 1rem; margin: 1.2rem 0 0.6rem; color: var(--ink);">Core User Needs</h4>
         <ul class="needs-list">
@@ -135,6 +229,10 @@
   </div>
 </section>
 
+<section class="ds-image-section">
+  <img src="../images/ring/Branding.png" alt="Ring Branding">
+</section>
+
 <section class="alt">
   <div class="container">
     <div class="reveal"><div class="section-tag">Critical Thinking</div><h2>Key Decisions & Trade-offs</h2></div>
@@ -144,6 +242,10 @@
       <div class="decision-item reveal"><div class="decision-choice"><em>Weekly Dev Syncs</em> over Handoff Documents</div><p class="decision-reason">Instead of throwing specs over the wall, I established weekly Figma walkthroughs with engineers. This eliminated 90% of back-and-forth and built genuine cross-functional trust.</p></div>
     </div>
   </div>
+</section>
+
+<section class="ds-image-section">
+  <img src="../images/ring/Ring design system -1.png" alt="Ring Design System">
 </section>
 
 <section>
@@ -210,6 +312,8 @@ const impactObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.3 });
 const impactGrid = document.querySelector('.impact-grid');
 if (impactGrid) impactObserver.observe(impactGrid);
+
+
 </script>
 
 </body>

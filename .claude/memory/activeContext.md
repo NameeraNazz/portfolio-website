@@ -1,11 +1,17 @@
 # Active Context
 
-_Updated: 2026-04-01_
+_Updated: 2026-04-04_
 
 ## Current State
-Portfolio refactor to a modular monolith is in place, and `shell.html` now has Alpine-powered routing/lightbox interactions with local-file safety fallbacks.
+Portfolio refactor to a modular monolith is in place, and `shell.html` now has Alpine-powered routing/lightbox interactions with local-file safety fallbacks. `ring.html` now features a sticky-image parallax section with scroll-over content.
+
+The “Ring old app” screenshot uses `.ds-image-section--contained`: image sits in the shared `.container` (max-width aligned with the case study), with intrinsic dimensions on `<img>` for layout stability, plus token-based border and shadow.
+
+**Shell routing:** `loadRoute` injects `document.body.innerHTML` only — case study `<head>` CSS is ignored in `shell.html`. Styles for `.ds-image-section` / `.ds-image-section--contained` and `#content { min-width: 0 }` live in `design-tokens.css` (v=4 cache bust on `shell.html` / `ring.html`) so wide PNGs scale with `max-width: 100%` instead of bleeding at intrinsic width.
 
 ## Recently Completed
+- **ring.html: sticky image + scroll-over sections** — Added `images/ring/designSystem.png` as a sticky full-viewport background image between the Approach timeline and the rest of the case study. Two new sections ("Building the Design System" and "Critical Thinking") scroll over the image on the z-axis with solid backgrounds, rounded top corners, and box-shadow. Phase 4 content was extracted from the original Approach timeline into its own ds-over section. Card lift hover effects added to `.build-step` and `.decision-item` elements.
+- Added `.claude/launch.json` for Python static server preview integration
 - Added `serve-live.sh` — `npx live-server` watches project files and reloads the browser on HTML/CSS/image (etc.) changes; same `PORT` / `BIND` env vars as `serve.sh`; requires Node.js; `./serve.sh` remains zero-deps fallback
 - `design-tokens.css`: `.hero h1 em` accent + `em:not(.hero-accent-plain)` italic; `em.hero-accent-plain` roman; `#content .hero…` for shell injection; `shell.html` links `design-tokens.css?v=3` to bust cache; `ring.html` includes matching `<style>` in body so injected fragments still get rules if CSS is cached
 - `shell.html` case study `fetch()`: added `{ cache: 'no-store' }` so edits to `case-studies/*.html` show after refresh instead of a stale cached response
