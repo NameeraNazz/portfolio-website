@@ -33,6 +33,8 @@ The “Ring old app” screenshot uses `.ds-image-section--contained`: image sit
 ## Open Questions / Next Tasks
 - Verify full in-page routing behavior on `http://localhost:8000/shell.html`
 - Decide whether to add explicit clickable `<img>` assets in case studies for lightbox usage
+- **[TODO] Fix Vercel entry point** — `index.html` currently has a `meta` refresh redirect to `shell.html`; on first load the browser briefly flashes an "Open portfolio" fallback link before redirecting. Fix: rename `shell.html` → `index.html` (Vercel serves `index.html` directly, no redirect needed). Low priority — cosmetic only.
+- **[TODO] Further image perf** — WebP conversion reduced payload ~87% but a few images still take a few seconds on first load (no CDN edge caching for new visitors). Options: Vercel Image Optimization (`next/image` or `@vercel/og`), further WebP quality reduction (try q=70), or lazy-load remaining above-fold images only after LCP.
 
 ## Decisions Made This Session
 - Case study files are full standalone HTML documents that import shared CSS from `design-tokens.css`
