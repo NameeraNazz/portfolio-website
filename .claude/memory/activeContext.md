@@ -1,6 +1,6 @@
 # Active Context
 
-_Updated: 2026-04-04_
+_Updated: 2026-04-11_
 
 ## Current State
 Portfolio refactor to a modular monolith is in place, and `shell.html` now has Alpine-powered routing/lightbox interactions with local-file safety fallbacks. `ring.html` now features a sticky-image parallax section with scroll-over content.
@@ -10,6 +10,8 @@ The “Ring old app” screenshot uses `.ds-image-section--contained`: image sit
 **Shell routing:** `loadRoute` injects `document.body.innerHTML` only — case study `<head>` CSS is ignored in `shell.html`. Styles for `.ds-image-section` / `.ds-image-section--contained` and `#content { min-width: 0 }` live in `design-tokens.css` (v=4 cache bust on `shell.html` / `ring.html`) so wide PNGs scale with `max-width: 100%` instead of bleeding at intrinsic width.
 
 ## Recently Completed
+- **perf/image-optimisation branch** — All case study images converted from PNG to WebP (81–95% size reduction). All `<img>` tags wrapped in `<picture>` with WebP `<source>` + PNG fallback. Above-fold images use `loading="eager" fetchpriority="high"`; all others use `loading="lazy" decoding="async"`. `vercel.json` added with 1-year immutable cache headers for `/images/*`. Total image payload reduced from ~12 MB to ~1.6 MB across all case studies. Branch is off `main` (which was synced with `origin/main` — the 11th-April merge that added Way.id images, Bloom intro image, `.gitignore`, and section-lead width fix).
+- **Way.id & Bloom images added** (via 11th-April merge) — `images/Way.id/` (3 PNGs) and `images/Bloom/` (1 PNG) pulled into local main; all referenced in `wayid.html` and `bloom.html`.
 - **ring.html: sticky image + scroll-over sections** — Added `images/ring/designSystem.png` as a sticky full-viewport background image between the Approach timeline and the rest of the case study. Two new sections ("Building the Design System" and "Critical Thinking") scroll over the image on the z-axis with solid backgrounds, rounded top corners, and box-shadow. Phase 4 content was extracted from the original Approach timeline into its own ds-over section. Card lift hover effects added to `.build-step` and `.decision-item` elements.
 - Added `.claude/launch.json` for Python static server preview integration
 - Added `serve-live.sh` — `npx live-server` watches project files and reloads the browser on HTML/CSS/image (etc.) changes; same `PORT` / `BIND` env vars as `serve.sh`; requires Node.js; `./serve.sh` remains zero-deps fallback
