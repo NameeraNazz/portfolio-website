@@ -232,14 +232,18 @@ function portfolioApp() {
     isLoadingRoute: false,
 
     init() {
-      this.contentHtml = this.$refs.homeTemplate.innerHTML;
-      this.setupChromeInteractions();
-      this.refreshInteractiveSections();
       const initialRoute = window.location.hash.replace('#', '');
       if (initialRoute.startsWith('case-studies/')) {
+        this.contentHtml = '';
+        this.setupChromeInteractions();
         this.loadRoute(initialRoute, false);
-      } else if (initialRoute === 'home' || initialRoute === 'work') {
-        this.navigateHomeSection(initialRoute);
+      } else {
+        this.contentHtml = this.$refs.homeTemplate.innerHTML;
+        this.setupChromeInteractions();
+        this.refreshInteractiveSections();
+        if (initialRoute === 'home' || initialRoute === 'work') {
+          this.navigateHomeSection(initialRoute);
+        }
       }
       window.addEventListener('hashchange', () => {
         const route = window.location.hash.replace('#', '');
