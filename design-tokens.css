@@ -1399,10 +1399,225 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
   section { padding: clamp(3rem, 6vw, 4rem) 0; }
 }
 
+/* ===== RESUME SECTION ===== */
+.resume-section {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background: var(--white);
+  min-height: 100vh;
+}
+
+.resume-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.resume-title {
+  font-size: 1.3rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.resume-contact a {
+  color: var(--body);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.resume-contact a:hover {
+  color: var(--accent);
+}
+
+.resume-contact .divider {
+  color: var(--border);
+  opacity: 0.5;
+}
+
+.resume-section-block {
+  margin-bottom: 3rem;
+}
+
+.resume-section-block h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.resume-section-block > p {
+  font-size: 1.05rem;
+  color: var(--body);
+  line-height: 1.8;
+}
+
+.resume-job {
+  margin-bottom: 2.5rem;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.job-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.job-period {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.job-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--body);
+  margin-bottom: 1rem;
+}
+
+.job-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.job-bullets li {
+  padding-left: 2rem;
+  margin-bottom: 0.8rem;
+  position: relative;
+  color: var(--ink-light);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.job-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.resume-education {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.edu-item {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+.edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.edu-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.edu-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.edu-score {
+  font-size: 0.95rem;
+  color: var(--body);
+  font-weight: 600;
+  margin: 0;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.skill-group {
+  background: var(--accent-soft);
+  padding: 1.8rem;
+  border-radius: 12px;
+  border-top: 3px solid var(--accent);
+}
+
+.skill-group h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.skill-group p {
+  color: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.resume-footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Homepage responsive */
 @media (max-width: 900px) {
   .case-card { grid-template-columns: 1fr; }
   .case-visual { min-height: 220px; }
+  .job-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .job-period {
+    margin-top: 0.3rem;
+  }
 }
 @media (max-width: 768px) {
   .nav-inner { padding: 0 20px; }
@@ -1418,4 +1633,11 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
   .home-hero .container, .work-section .container, .footer .container { padding: 0 20px; }
   .case-info { padding: 28px; }
   .case-visual-content { padding: 28px; }
+  .resume-contact {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .resume-contact .divider {
+    display: none;
+  }
 }
