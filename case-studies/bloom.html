@@ -21,6 +21,9 @@
   section + section { border-top: 1px solid var(--border); }
   p + p { margin-top: 16px; }
   .section-lead { max-width: 100%; }
+  .process-steps { margin-bottom: 32px; }
+  .insight-strip h3 { color: white; }
+  .insight-strip { padding: 32px 0; }
 </style>
 </head>
 <body>
@@ -78,7 +81,6 @@
     <p class="section-lead">When a new merchant signs up for Bloom, the platform needs to sync data from their Shopify store, connected ad platforms (Meta, Google, TikTok), and cost configurations. This initial sync takes approximately 7 minutes—a significant wait in a world where users expect instant gratification.
 </p>
     <div class="callout"><p><strong>The core question:</strong> When your product requires a data sync that can take up to 30 minutes before users see any value, how do you prevent them from leaving and never coming back?</p></div>
-    <p class="section-lead">Of 50 merchants who installed during a two-week tracking window, only 13–15 returned for a second visit. A ~28% return rate. The majority who left during sync never came back.</p>
     </div>
   </div>
 </section>
@@ -86,43 +88,53 @@
 <section>
   <div class="container">
     <div class="section-number">03 — Research</div>
-    <h2>Learning from competitors and real user behaviour</h2>
-    <p class="section-lead">I audited competitors across SaaS and Shopify analytics, then watched every new install's session recording in PostHog for two weeks.</p>
+    <h2>Learning from competitors </h2>
+    <p class="section-lead">Before designing our approach, I audited how other products handle similar onboarding waits across two groups: general SaaS platforms (HubSpot, Mailchimp) and Bloom’s direct Shopify analytics competitors (TrueProfit, Lifetimely, Polar Analytics, BeProfit).The patterns fell into three buckets:</p>
     <div class="process-steps">
-      <div class="process-step"><div class="step-num">01</div><h4>Competitor Audit</h4><p>Studied HubSpot, Mailchimp, BeProfit, TrueProfit, Lifetimely, and Polar Analytics. No one had solved the tension between "keep users busy" and "don't confuse them."</p></div>
-      <div class="process-step"><div class="step-num">02</div><h4>Session Recordings</h4><p>Reviewed PostHog recordings of every new install (3–5 daily). Watched the exact moment frustration set in — consistently between minutes 2–5.</p></div>
-      <div class="process-step"><div class="step-num">03</div><h4>Behaviour Timeline</h4><p>Mapped a consistent pattern: excitement (0–2 min), impatience (2–5 min), frustration and abandonment (5–7+ min). Demo data amplified, not reduced, confusion.</p></div>
+      <div class="process-step"><div class="step-num" style="font-size: 48px;">01</div><p style="font-size: 16px;">HubSpot and Mailchimp adopt a frictionless onboarding approach — users enter the app immediately and are guided through configuration and data setup in a stepwise manner."</p></div>
+      <div class="process-step"><div class="step-num" style="font-size: 48px;">02</div><p style="font-size: 16px;">Direct competitors like BeProfit took the opposite approach—locking users into a lengthy onboarding flow that had to be completed before granting any app access, followed by a basic loading screen during sync.</p></div>
+      <div class="process-step"><div class="step-num" style="font-size: 48px;">03</div><p style="font-size: 16px;">Polar Analytics offered a third variation: users could explore a demo store, but any real configuration required reaching out to their support team directly.</p></div>
     </div>
-    <h3>User Behaviour During Sync</h3>
-    <div class="timeline">
-      <div class="timeline-row"><div class="timeline-time">Min 0–2</div><div class="timeline-content"><h4>Excited</h4><p>Exploring the interface. Clicking around with curiosity. Positive initial engagement with the product.</p></div></div>
-      <div class="timeline-row"><div class="timeline-time">Min 2–5</div><div class="timeline-content"><h4>Impatient</h4><p>Notices sync still running. Starts checking progress repeatedly. Demo data feels fake and untrustworthy.</p></div></div>
-      <div class="timeline-row"><div class="timeline-time">Min 5–7+</div><div class="timeline-content"><h4>Frustrated → Gone</h4><p>Confused about why it's taking long. Questions if something broke. Closes the app. Most never return.</p></div></div>
-    </div>
+    <p class="section-lead">Based on this audit, we chose the “let them explore” model—but with our own twist: engaging users with a demo store while their real data synced in the background.
+</p>
   </div>
 </section>
 
 <div class="insight-strip">
-  <div class="container">
+  <div class="container" style="padding-top: 72px;">
     <div class="section-number" style="color: rgba(255,255,255,0.4);">04 — Iterations</div>
-    <h2>Two failed approaches before the breakthrough</h2>
-    <p class="section-lead">Each iteration taught me something critical about the real problem.</p>
+    <h2>The “Let Them Explore” Hypothesis</h2>
+    <p class="section-lead">Initial Hypothesis:Grant immediate app access while data syncs in the background. Users explore the interface, preview demo dashboards, configure optional settings, and complete onboarding tasks—all without hitting a loading screen. The logic: reduce perceived wait time, maintain engagement, and enable concurrent product discovery.</p>
+     <h3>User Behaviour During Sync</h3>
+     <p class="section-lead" style="margin-bottom: 32px;">Of 50 merchants who installed during a two-week tracking window, only 13–15 returned for a second visit. A ~28% return rate. The majority who left during sync never came back.</p>
     <ul class="insight-list">
-      <li><strong>Iteration 1 — "Let them explore":</strong> Gave users full app access with demo data during sync. Seemed logical — matched competitor patterns. Result: users confused demo data for real data, grew frustrated, left. ~28% return rate.</li>
-      <li><strong>Iteration 2 — Better messaging:</strong> Improved loading copy to explain what was syncing and how long it would take. Result: no measurable change. Users acknowledged the wait but the mixed data experience still frustrated them.</li>
-      <li><strong>Key learning:</strong> Better copy cannot fix a broken mental model. When users are confused by the core interaction, no loading message will save it. The information architecture itself needed to change.</li>
+      <li><strong>Min 0–2 — Excited:</strong> Exploring the interface. Clicking around with curiosity. Positive initial engagement with the product.</li>
+      <li><strong>Min 2–5 — Impatient:</strong> Notices sync still running. Starts checking progress repeatedly. Demo data feels fake and untrustworthy.</li>
+      <li><strong>Min 5–7+ — Frustrated → Gone:</strong> Confused about why it's taking long. Questions if something broke. Closes the app. Most never return.</li>
     </ul>
+    <p class="section-lead" style="margin-top: 32px;">We assumed the problem was transparency. Users didn't understand what was happening or how long it would take, so we improved loading copy to explain the sync process and timeline. Result: no measurable change. Users acknowledged the wait—but the mixed data experience still frustrated them.</p>
   </div>
+</div>
+
+<div class="full-bleed-image">
+  <picture>
+    <source srcset="../images/Bloom/Bloom-Iteration 1.webp" type="image/webp">
+    <img src="../images/Bloom/Bloom-Iteration 1.png"
+         alt="Bloom onboarding — Iteration 1"
+         style="width: 100%; display: block;"
+         loading="lazy"
+         decoding="async">
+  </picture>
 </div>
 
 <section>
   <div class="container">
     <div class="section-number">05 — The Solution</div>
     <h2>The counterintuitive fix: block access entirely</h2>
-    <p class="section-lead">Instead of giving users more freedom, I did the opposite — blocked access to the main app and replaced it with a dedicated sync experience. Conventional wisdom says never show a loading screen when you could show content. But the data was clear: the "content" was making things worse.</p>
+    <p class="section-lead">Instead of giving users more freedom, I did the opposite—blocked access to the main app and replaced it with a dedicated sync experience. The data was clear: full exploration wasn't working. So I introduced constraints, opening features progressively. Users wait for products to sync first, then configure cost settings if needed. We optimized sync duration by loading one week of data initially, then backfilling three months while they explore.</p>
     <div class="solution-grid">
       <div class="solution-card"><span class="tag ux">Progress Design</span><h4>Step-by-Step Sync Visualisation</h4><p>A real progress bar showing each discrete step — connecting Shopify, pulling products, syncing ad platforms. Users could see exactly what was happening and how far along it was.</p></div>
-      <div class="solution-card"><span class="tag ui">Information Architecture</span><h4>Demo Access — Clearly Separated</h4><p>A banner reading "Want to explore while syncing? View demo store." Intentionally optional, not the default. Clearly labelled as demo — eliminating the confusion from Iteration 1.</p></div>
+      <div class="solution-card"><span class="tag ui">Information Architecture</span><h4>Demo Access — Clearly Separated</h4><p>A banner reading "Want to explore while syncing? View demo store." Intentionally optional. Giving option to explore app while syncing.</p></div>
       <div class="solution-card"><span class="tag ux">Onboarding Design</span><h4>Productive Wait — Cost Setup</h4><p>Restructured sync to prioritise product data first, enabling users to enter COGS and shipping costs while other data synced. Turned passive waiting into productive onboarding.</p></div>
       <div class="solution-card"><span class="tag comms">Re-engagement</span><h4>Email Notification on Completion</h4><p>Users received an email when sync completed, removing the need to keep the app open and check repeatedly. Reduced pressure and anxiety around the wait.</p></div>
       <div class="solution-card"><span class="tag eng">Engineering</span><h4>Reduced Initial Sync Scope</h4><p>Worked with engineering to reduce first-sync data volume, getting users to real data faster. Full historical data synced in background afterward.</p></div>
@@ -130,6 +142,17 @@
     </div>
   </div>
 </section>
+
+<div class="full-bleed-image">
+  <picture>
+    <source srcset="../images/Bloom/Bloom- Iteration 2.webp" type="image/webp">
+    <img src="../images/Bloom/Bloom- Iteration 2.png"
+         alt="Bloom onboarding — Iteration 2"
+         style="width: 100%; display: block;"
+         loading="lazy"
+         decoding="async">
+  </picture>
+</div>
 
 <section>
   <div class="container">
@@ -156,19 +179,6 @@
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="section-number">08 — Reflection</div>
-    <h2>What I learned</h2>
-    <ul class="reflection-list">
-      <li><span class="num">01</span><div><h4>Validate intuition with observation</h4><p>My first approach "sounded right" in a design review. It took watching real users struggle in PostHog recordings to see that the intuitive solution was wrong. Session recordings were the turning point.</p></div></li>
-      <li><span class="num">02</span><div><h4>Better copy cannot fix a broken mental model</h4><p>When users are confused by the core interaction, no loading message will save it. The information architecture itself needed to change, not the words on screen.</p></div></li>
-      <li><span class="num">03</span><div><h4>Constraints can outperform flexibility</h4><p>Giving users fewer options (a focused sync screen) led to better outcomes than giving them freedom (full app with demo data). Flexibility without clarity creates confusion.</p></div></li>
-      <li><span class="num">04</span><div><h4>Reduce uncertainty, not just the wait</h4><p>Progress visibility transforms a frustrating wait into a manageable one. Users don't mind waiting when they understand why and for how long.</p></div></li>
-      <li><span class="num">05</span><div><h4>Optimise for the second visit, not the first</h4><p>The blocker screen wasn't the most impressive first experience — but it set up a much better second visit when real data was ready. For data-dependent products, this reframe changes everything.</p></div></li>
-    </ul>
-  </div>
-</section>
 
 <div class="footer-cta-light">
   <div class="container">
