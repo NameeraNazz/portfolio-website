@@ -82,9 +82,9 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#work" class="nav-link">Work</a></li>
-        <li><a href="NameeraNazz_Resume.pdf" download class="nav-resume-btn">↓ Download Resume</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
       </ul>
-      <a href="NameeraNazz_Resume.pdf" download class="nav-resume-btn">↓ Resume</a>
+      <a href="#resume" class="nav-resume-btn">Resume</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -215,7 +215,7 @@
     </div>
     <div class="footer-links">
       <a href="https://in.linkedin.com/in/nazz-nameera" target="_blank">LinkedIn</a>
-      <a href="https://bento.me/nameeranazz2134" target="_blank">Portfolio</a>
+      <!-- <a href="https://bento.me/nameeranazz2134" target="_blank">Portfolio</a> -->
       <a href="#home">Back to top ↑</a>
     </div>
   </div>
@@ -233,10 +233,10 @@ function portfolioApp() {
 
     init() {
       const initialRoute = window.location.hash.replace('#', '');
-      if (initialRoute.startsWith('case-studies/')) {
+      if (initialRoute.startsWith('case-studies/') || initialRoute === 'resume') {
         this.contentHtml = '';
         this.setupChromeInteractions();
-        this.loadRoute(initialRoute, false);
+        this.loadRoute(initialRoute === 'resume' ? 'resume/resume.html' : initialRoute, false);
       } else {
         this.contentHtml = this.$refs.homeTemplate.innerHTML;
         this.setupChromeInteractions();
@@ -247,8 +247,8 @@ function portfolioApp() {
       }
       window.addEventListener('hashchange', () => {
         const route = window.location.hash.replace('#', '');
-        if (!route || route.startsWith('case-studies/')) {
-          this.loadRoute(route || 'shell.html', false);
+        if (!route || route.startsWith('case-studies/') || route === 'resume') {
+          this.loadRoute(route === 'resume' ? 'resume/resume.html' : (route || 'shell.html'), false);
         } else if (route === 'home' || route === 'work') {
           this.navigateHomeSection(route);
         }
@@ -279,6 +279,9 @@ function portfolioApp() {
             } else {
               window.location.hash = sectionId;
             }
+          } else if (href === '#resume') {
+            event.preventDefault();
+            window.location.hash = 'resume';
           }
         });
       });
