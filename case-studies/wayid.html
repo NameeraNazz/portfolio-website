@@ -30,6 +30,28 @@
 </style>
 </head>
 <body>
+<style>
+  :root {
+    --accent: #3b5bdb;
+    --accent-glow: #5a78f0;
+    --accent-soft: #e8edff;
+    --coral: #ff6b35;
+    --coral-soft: #fff4ef;
+    --teal: #12b886;
+    --teal-soft: #e6fcf5;
+  }
+  .hero { background: linear-gradient(165deg, #0f0f1a 0%, #1a1a3e 40%, #3b5bdb 100%); }
+  .hero::before { width: 650px; height: 650px; background: radial-gradient(circle, rgba(59,91,219,0.35) 0%, transparent 70%); top: -220px; right: -120px; opacity: 1; animation-duration: 14s; }
+  .hero::after { width: 450px; height: 450px; opacity: 0.1; bottom: -120px; left: -100px; animation-duration: 17s; }
+  .hero-tag { color: rgba(255,255,255,0.5); }
+  .hero-tag::before { background: rgba(255,255,255,0.4); }
+  .impact-strip::before { background: repeating-linear-gradient(90deg, transparent, transparent 25%, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.05) 25.1%); }
+  .impact-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .impact-num { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .impact-desc { max-width: 220px; font-size: 0.82rem; }
+  .challenge-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-timeline::before { background: linear-gradient(to bottom, var(--accent), var(--teal), var(--coral)); }
+</style>
 
 <a href="../shell.html" class="back-btn">
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -208,15 +230,6 @@
   </div>
 </section>
 
-<footer class="footer-cta">
-  <div class="container">
-    <div class="reveal">
-      <h2>Let's Talk</h2>
-      <p>I'd love to walk you through this project and discuss how I can bring the same impact to your team.</p>
-      <a href="mailto:khannameera95@gmail.com" class="cta-btn">Get in Touch</a>
-    </div>
-  </div>
-</footer>
 
 <script>
 const observer = new IntersectionObserver((entries) => {
