@@ -1223,8 +1223,8 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
 
 /* ===== HOMEPAGE HERO ===== */
 .home-hero {
-  min-height: 100vh; display: flex; align-items: center;
-  position: relative; overflow: hidden; background: var(--white); padding-top: 64px;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden; background: var(--white); padding: 95px 0;
 }
 .home-hero::before {
   content: ''; position: absolute; top: -300px; right: -200px;
@@ -1238,7 +1238,7 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
 }
 .home-hero .container {
   position: relative; z-index: 2;
-  max-width: 1060px; padding: 60px 32px;
+  width: 100%; max-width: 1060px; padding: 60px 32px;
 }
 .hero-greeting {
   font-size: 15px; font-weight: 500; color: var(--accent); letter-spacing: 0.5px;
@@ -1255,7 +1255,7 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
 .home-hero h1 .accent { color: var(--accent); }
 .home-hero h1 em { font-style: italic; font-weight: 400; }
 .hero-bio {
-  font-size: 19px; line-height: 1.75; color: var(--muted); max-width: 620px; margin-bottom: 36px;
+  font-size: 19px; line-height: 1.75; color: var(--muted); margin-bottom: 36px;
   opacity: 0; animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
 }
 .hero-actions {
@@ -1308,9 +1308,19 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
   content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%;
   background: rgba(255,255,255,0.03); bottom: -40px; left: -40px; z-index: 1;
 }
+.case-visual-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  opacity: 1; z-index: 1;
+}
 .case-visual-content {
   position: relative; z-index: 2; padding: 40px; color: white;
   height: 100%; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.case-card:nth-child(1) .case-visual-content,
+.case-card:nth-child(2) .case-visual-content,
+.case-card:nth-child(3) .case-visual-content {
+  background: linear-gradient(to top, rgba(15, 15, 45, 0.92) 0%, rgba(15, 15, 45, 0.4) 50%, transparent 100%);
 }
 .case-visual-content .logo-text {
   font-family: 'Fraunces', serif; font-size: 48px; font-weight: 900;
@@ -1401,15 +1411,15 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
 
 /* ===== RESUME SECTION ===== */
 .resume-section {
-  padding: clamp(4rem, 8vw, 7rem) 0;
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
   background: var(--white);
   min-height: 100vh;
 }
 
 .resume-header {
   text-align: center;
-  margin-bottom: 3rem;
-  padding-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1452,7 +1462,8 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
 }
 
 .resume-section-block {
-  margin-bottom: 3rem;
+  padding: 32px 0;
+  margin-bottom: 0;
 }
 
 .resume-section-block h2 {
@@ -1460,8 +1471,8 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--accent);
 }
 
@@ -1472,7 +1483,7 @@ p.lead { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.8; }
 }
 
 .resume-job {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .job-header {
